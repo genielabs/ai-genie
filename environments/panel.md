@@ -6,4 +6,4 @@ Panel's creator can preview a component with disposable demo modules. A saved co
 
 For generated components, use documented bundled assets and dynamic imports relative to `document.baseURI` within controller methods. Avoid external dependencies and native bridge calls. Respect the card frame, wallpaper and available content area.
 
-For new games in Panel, default to a dashboard unless the user asks for a different format. Keep the existing format during revisions. Use `this.setGameActive(true)` only during active play and reset it on pause, exit or disposal. Handle visibility, rotation and touch input without losing game state. Check sensor availability in the actual preview or playback environment.
+For new games in Panel, default to a dashboard unless the user asks for a different format. Keep the existing format during revisions. See [Panel rendering and sensors](panel/runtime.md) for activity signals and [connections](panel/devices.md) for device commands.

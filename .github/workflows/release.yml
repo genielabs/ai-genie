@@ -1,0 +1,43 @@
+name: Validate and release knowledge base
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['[0-9]*']
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - run: python3 tools/kb.py
+      - run: python3 tools/test_kb.py
+      - run: python3 tools/kb.py --pack
+      - run: cd dist && sha256sum -c *.zip.sha256
+
+  release:
+    needs: validate
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Check release tag and build package
+        run: |
+          python3 tools/kb.py --pack --tag "$GITHUB_REF_NAME"
+          cd dist
+          sha256sum -c *.zip.sha256
+      - name: Publish versioned archive and checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes \
+            --title "AI Genie $GITHUB_REF_NAME" dist/*.zip dist/*.zip.sha256

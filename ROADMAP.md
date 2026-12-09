@@ -1,0 +1,36 @@
+# AI Genie roadmap
+
+This repository starts as a common reference library. Each consumer remains usable independently. Test the behavior of each integration before proceeding to the next milestone.
+
+## 0.1.0 — Shared knowledge package
+
+- [x] Separate core instructions, shared concepts, automation, widget guidance, runtime profiles and examples.
+- [x] Import the six generated Server API references and provide a topic index.
+- [x] Define stable IDs, dependencies and environment compatibility. Add local validation, archive generation and release automation.
+- [ ] Publish the first tagged release and verify the downloadable ZIP and digest against a fresh checkout.
+
+## 0.2.0 — HomeGenie Server
+
+- [ ] Pin a verified package version. Support a local development directory without making a sibling checkout mandatory. Keep a working bundled copy.
+- [ ] Extend the Context Engine with topic selection alongside existing skill and KB directives. Preserve custom templates and the existing action contracts. Report missing topics explicitly.
+- [ ] Pilot the behavior rules and one widget topic with cloud providers and compact Lailama prompts. Compare selected IDs, duplication, prompt size and results under different context budgets.
+- [ ] Check that an explanation executes nothing, an unavailable reading stays unknown, and an edited widget keeps its existing bindings. Retain the previous bundle for rollback.
+
+## 0.3.0 — HomeGenie Panel
+
+- [ ] Bundle a pinned snapshot as Android assets. Test reading the catalog with no Server connection and no network dependency for the KB.
+- [ ] Use the same selection and dependency rules for chat, editing and voice. Keep connector identity, demo modules, sensors and action validation local.
+- [ ] Compare the temperature example and ambiguous device names across hosts. Check rotation, missing sensors and language preservation. Replace duplicate instructions only after parity tests pass.
+
+## 0.4.0 — On-demand references
+
+- [ ] Extend existing context requests with a bounded list of topic IDs and provide an equivalent flow in Panel. Allow discovery by summary and return only relevant references.
+- [ ] Enforce scope, context budgets and lookup limits. Reject paths and unsupported IDs. Verify behavior after a provider change, tool errors and repeated requests.
+- [ ] Evaluate common cases across providers. Measure context size, latency and correct behavior against the baseline. Keep knowledge lookup separate from permissions to act.
+
+## Beyond 0.4 — Master Control Program
+
+- [ ] Explore a minimal interface for knowledge, context and authorized execution. Let AI Genie create, verify and rediscover tools implemented with HG programs and registered APIs. Preserve provenance, schemas and revocation without hardcoded program IDs.
+- [ ] Coordinate automation and model calls through events. Let ordinary programs run independently and request reasoning when necessary. Carry goals, evidence and results across restarts. Handle duplicate triggers, cancellation, limits and uncertain outcomes.
+- [ ] Keep reference knowledge, installation experience and reusable procedures separate. Protect private context across model changes. Keep presentation and optional avatars a choice of the assistant and user.
+- [ ] Demonstrate a recurring task handled locally, an unfamiliar case escalated once, and reuse of a verified procedure without another inference.

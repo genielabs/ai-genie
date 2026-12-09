@@ -1,7 +1,7 @@
 {
   "name": "ai-genie",
   "schemaVersion": 1,
-  "version": "0.1.0-draft.1",
+  "version": "0.1.0",
   "core": [
     "core.identity",
     "core.behavior"
@@ -11,73 +11,425 @@
       "id": "core.identity",
       "path": "core/identity.md",
       "title": "AI Genie",
-      "summary": "Role, language and host boundaries."
+      "summary": "Role, language and host boundaries.",
+      "environments": [
+        "server",
+        "yot",
+        "panel"
+      ],
+      "requires": []
     },
     {
       "id": "core.behavior",
       "path": "core/behavior.md",
       "title": "Working with the user",
-      "summary": "Intent, evidence, execution and feedback."
+      "summary": "Intent, evidence, execution and feedback.",
+      "environments": [
+        "server",
+        "yot",
+        "panel"
+      ],
+      "requires": []
     },
     {
       "id": "homegenie.concepts",
       "path": "knowledge/homegenie/concepts.md",
       "title": "HomeGenie concepts",
-      "summary": "Modules, properties, events, programs, schedules and widgets."
+      "summary": "Modules, properties, events, programs, schedules and widgets.",
+      "environments": [
+        "server",
+        "yot",
+        "panel"
+      ],
+      "requires": []
     },
     {
       "id": "homegenie.modules",
       "path": "knowledge/homegenie/modules.md",
       "title": "Resolving modules and reading state",
-      "summary": "Names, connections, exact IDs, units and missing values."
+      "summary": "Names, connections, exact IDs, units and missing values.",
+      "environments": [
+        "server",
+        "yot",
+        "panel"
+      ],
+      "requires": [
+        "homegenie.concepts"
+      ]
     },
     {
       "id": "homegenie.commands",
       "path": "knowledge/homegenie/commands.md",
       "title": "Device commands",
-      "summary": "Common operations, ranges and confirmation semantics."
+      "summary": "Common operations, ranges and confirmation semantics.",
+      "environments": [
+        "server",
+        "yot",
+        "panel"
+      ],
+      "requires": [
+        "homegenie.modules"
+      ]
     },
     {
       "id": "automation.principles",
       "path": "knowledge/automation/principles.md",
       "title": "Designing an automation",
-      "summary": "Triggers, efficient state updates, events and lifecycle."
+      "summary": "Triggers, efficient state updates, events and lifecycle.",
+      "environments": [
+        "server",
+        "yot",
+        "panel"
+      ],
+      "requires": [
+        "homegenie.concepts"
+      ]
     },
     {
       "id": "widgets.fundamentals",
       "path": "knowledge/widgets/fundamentals.md",
       "title": "Widget fundamentals",
-      "summary": "Shared zUIx component structure and lifecycle for YoT and Panel."
+      "summary": "Shared zUIx component structure and lifecycle for YoT and Panel.",
+      "environments": [
+        "yot",
+        "panel"
+      ],
+      "requires": []
     },
     {
       "id": "widgets.bindings",
       "path": "knowledge/widgets/bindings.md",
       "title": "Bindings and real data",
-      "summary": "Selectable roles, initial readings, subscriptions and interactions."
+      "summary": "Selectable roles, initial readings, subscriptions and interactions.",
+      "environments": [
+        "yot",
+        "panel"
+      ],
+      "requires": [
+        "widgets.fundamentals",
+        "homegenie.modules"
+      ]
     },
     {
       "id": "widgets.layout",
       "path": "knowledge/widgets/layout.md",
       "title": "Layout and graphics",
-      "summary": "Widget sizes, dashboards, charts, interactive scenes and animation."
+      "summary": "Widget sizes, dashboards, charts, interactive scenes and animation.",
+      "environments": [
+        "yot",
+        "panel"
+      ],
+      "requires": [
+        "widgets.fundamentals"
+      ]
     },
     {
       "id": "environment.server",
       "path": "environments/server.md",
       "title": "HomeGenie Server",
-      "summary": "Server automation, execution, context and program properties."
+      "summary": "Server automation, execution, context and program properties.",
+      "environments": [
+        "server"
+      ],
+      "requires": [
+        "homegenie.concepts"
+      ]
     },
     {
       "id": "environment.yot",
       "path": "environments/yot.md",
       "title": "YoT",
-      "summary": "Browser widgets, presentation mode, local assets and previews."
+      "summary": "Browser widgets, presentation mode, local assets and previews.",
+      "environments": [
+        "yot"
+      ],
+      "requires": [
+        "homegenie.concepts"
+      ]
     },
     {
       "id": "environment.panel",
       "path": "environments/panel.md",
       "title": "HomeGenie Panel",
-      "summary": "Android connectors, local previews, editing and game lifecycle."
+      "summary": "Android connectors, local previews, editing and game lifecycle.",
+      "environments": [
+        "panel"
+      ],
+      "requires": [
+        "homegenie.concepts"
+      ]
+    },
+    {
+      "id": "homegenie.events",
+      "path": "knowledge/homegenie/events.md",
+      "title": "Properties, events and freshness",
+      "summary": "State, measurements, notifications and propagation.",
+      "environments": [
+        "server",
+        "yot",
+        "panel"
+      ],
+      "requires": [
+        "homegenie.modules"
+      ]
+    },
+    {
+      "id": "automation.lifecycle",
+      "path": "knowledge/automation/lifecycle.md",
+      "title": "Program lifecycle and companion interfaces",
+      "summary": "Initialization, event handling, cleanup, stable outputs and restarts.",
+      "environments": [
+        "server",
+        "yot",
+        "panel"
+      ],
+      "requires": [
+        "automation.principles",
+        "homegenie.events"
+      ]
+    },
+    {
+      "id": "automation.scheduling",
+      "path": "knowledge/automation/scheduling.md",
+      "title": "Scheduling decisions",
+      "summary": "One-time actions, recurring rules, time zones and confirmation.",
+      "environments": [
+        "server",
+        "yot",
+        "panel"
+      ],
+      "requires": [
+        "automation.principles"
+      ]
+    },
+    {
+      "id": "server.scheduling",
+      "path": "environments/server/scheduling.md",
+      "title": "HomeGenie scheduling",
+      "summary": "Server command suffixes and scheduler APIs.",
+      "environments": [
+        "server"
+      ],
+      "requires": [
+        "automation.scheduling",
+        "environment.server"
+      ]
+    },
+    {
+      "id": "server.orchestration",
+      "path": "environments/server/orchestration.md",
+      "title": "Coordinating programs with AI Genie",
+      "summary": "Independent requests, helper programs, verification and cancellation.",
+      "environments": [
+        "server"
+      ],
+      "requires": [
+        "environment.server",
+        "automation.lifecycle"
+      ]
+    },
+    {
+      "id": "widgets.dashboards",
+      "path": "knowledge/widgets/dashboards.md",
+      "title": "Dashboards and composite views",
+      "summary": "Component roles, layout, embedded views and edits.",
+      "environments": [
+        "yot",
+        "panel"
+      ],
+      "requires": [
+        "widgets.bindings",
+        "widgets.layout"
+      ]
+    },
+    {
+      "id": "widgets.graphics",
+      "path": "knowledge/widgets/graphics.md",
+      "title": "Graphics, charts and animation",
+      "summary": "Bundled libraries, responsive rendering and resource cleanup.",
+      "environments": [
+        "yot",
+        "panel"
+      ],
+      "requires": [
+        "widgets.layout"
+      ]
+    },
+    {
+      "id": "widgets.games",
+      "path": "knowledge/widgets/games.md",
+      "title": "Interactive games",
+      "summary": "Input, resizing, play state and device interaction.",
+      "environments": [
+        "yot",
+        "panel"
+      ],
+      "requires": [
+        "widgets.layout"
+      ]
+    },
+    {
+      "id": "panel.devices",
+      "path": "environments/panel/devices.md",
+      "title": "Panel connections and controls",
+      "summary": "Direct commands, preview modules and command validation.",
+      "environments": [
+        "panel"
+      ],
+      "requires": [
+        "environment.panel",
+        "homegenie.commands"
+      ]
+    },
+    {
+      "id": "panel.runtime",
+      "path": "environments/panel/runtime.md",
+      "title": "Panel rendering and sensors",
+      "summary": "WebView sizing, native activity and optional tilt input.",
+      "environments": [
+        "panel"
+      ],
+      "requires": [
+        "environment.panel",
+        "widgets.layout"
+      ]
+    },
+    {
+      "id": "yot.composition",
+      "path": "environments/yot/composition.md",
+      "title": "Composing YoT dashboards",
+      "summary": "Loading saved components, module roles and frontend data.",
+      "environments": [
+        "yot"
+      ],
+      "requires": [
+        "environment.yot",
+        "widgets.dashboards"
+      ]
+    },
+    {
+      "id": "examples.temperature",
+      "path": "examples/temperature.md",
+      "title": "Example — a room temperature card",
+      "summary": "Read and subscribe to a real temperature without inventing a default.",
+      "environments": [
+        "yot",
+        "panel"
+      ],
+      "requires": [
+        "widgets.bindings"
+      ]
+    },
+    {
+      "id": "examples.lights",
+      "path": "examples/lights.md",
+      "title": "Example — count active lights",
+      "summary": "A manual C# scene publishing one aggregate value on Server.",
+      "environments": [
+        "server"
+      ],
+      "requires": [
+        "server.scripting",
+        "api.modules",
+        "api.programs"
+      ]
+    },
+    {
+      "id": "server.scripting",
+      "path": "knowledge/api/automation.md",
+      "title": "HomeGenie automation programming reference",
+      "summary": "Setup, Main, Context, supported languages and scripting conventions.",
+      "environments": [
+        "server"
+      ],
+      "requires": [
+        "automation.lifecycle",
+        "environment.server"
+      ]
+    },
+    {
+      "id": "api.index",
+      "path": "knowledge/api/api-index.md",
+      "title": "Server scripting API index",
+      "summary": "Choose a Doxygen reference by task.",
+      "environments": [
+        "server"
+      ],
+      "requires": [
+        "environment.server"
+      ]
+    },
+    {
+      "id": "api.modules",
+      "path": "knowledge/api/api-modules.md",
+      "title": "Module selection and values",
+      "summary": "Module selectors, properties, commands, statistics and readings.",
+      "environments": [
+        "server"
+      ],
+      "requires": [
+        "server.scripting"
+      ]
+    },
+    {
+      "id": "api.programs",
+      "path": "knowledge/api/api-programs.md",
+      "title": "Program lifecycle and configuration",
+      "summary": "Program options, features, state and actions.",
+      "environments": [
+        "server"
+      ],
+      "requires": [
+        "server.scripting"
+      ]
+    },
+    {
+      "id": "api.events",
+      "path": "knowledge/api/api-events.md",
+      "title": "Events and scheduler",
+      "summary": "Event handlers, schedules and solar times.",
+      "environments": [
+        "server"
+      ],
+      "requires": [
+        "server.scripting"
+      ]
+    },
+    {
+      "id": "api.storage",
+      "path": "knowledge/api/api-storage.md",
+      "title": "Data, settings and store",
+      "summary": "Persistence, options and stored data.",
+      "environments": [
+        "server"
+      ],
+      "requires": [
+        "server.scripting"
+      ]
+    },
+    {
+      "id": "api.network",
+      "path": "knowledge/api/api-network.md",
+      "title": "HTTP and local API calls",
+      "summary": "Web requests and host services.",
+      "environments": [
+        "server"
+      ],
+      "requires": [
+        "server.scripting"
+      ]
+    },
+    {
+      "id": "api.protocols",
+      "path": "knowledge/api/api-protocols.md",
+      "title": "MQTT, KNX, TCP, UDP and serial",
+      "summary": "Communication helpers and protocol clients.",
+      "environments": [
+        "server"
+      ],
+      "requires": [
+        "server.scripting"
+      ]
     }
   ]
 }

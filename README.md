@@ -1,58 +1,95 @@
 # AI Genie
 
-Shared knowledge base and core instructions for AI Genie across HomeGenie Server, YoT and Panel, independent of the underlying language model.
+Shared knowledge and core instructions for AI Genie across HomeGenie Server, YoT and HomeGenie Panel.
 
-This first draft contains English reference material for hosts and model adapters to use. It has no runtime dependencies. HomeGenie Server and Panel still use their own bundled prompts.
+**0.1.0** is a standalone knowledge release. The package contains 33 Markdown topics and a [catalog](manifest.json). It runs no programs and changes no installed prompts. Server and Panel integration will follow the [roadmap](ROADMAP.md).
 
-## Reading the catalog
+## Using the catalog
 
-[manifest.json](manifest.json) lists stable topic IDs, relative UTF-8 Markdown paths and summaries. The ordered `core` list names the common starting documents. Load additional topics according to the task and execution environment. Topic IDs describe knowledge and confer no permissions.
-
-A host supplies the actual capabilities, user preferences, current data, access checks, tool definitions and response format. Keep installation data, credentials and chat history outside this repository. A model provider can change without changing the domain knowledge.
-
-## Topics
-
-### Core instructions
-
-- [AI Genie](core/identity.md) — Role, language and host boundaries.
-- [Working with the user](core/behavior.md) — Intent, evidence, execution and feedback.
-
-### HomeGenie concepts
-
-- [HomeGenie concepts](knowledge/homegenie/concepts.md) — Modules, properties, events, programs, schedules and widgets.
-- [Resolving modules and reading state](knowledge/homegenie/modules.md) — Names, connections, exact IDs, units and missing values.
-- [Device commands](knowledge/homegenie/commands.md) — Common operations, ranges and confirmation semantics.
-
-### Automation
-
-- [Designing an automation](knowledge/automation/principles.md) — Triggers, efficient state updates, events and lifecycle.
-
-### Widgets
-
-- [Widget fundamentals](knowledge/widgets/fundamentals.md) — Shared zUIx component structure and lifecycle for YoT and Panel.
-- [Bindings and real data](knowledge/widgets/bindings.md) — Selectable roles, initial readings, subscriptions and interactions.
-- [Layout and graphics](knowledge/widgets/layout.md) — Widget sizes, dashboards, charts, interactive scenes and animation.
-
-### Environment profiles
-
-- [HomeGenie Server](environments/server.md) — Server automation, execution, context and program properties.
-- [YoT](environments/yot.md) — Browser widgets, presentation mode, local assets and previews.
-- [HomeGenie Panel](environments/panel.md) — Android connectors, local previews, editing and game lifecycle.
+1. Read the UTF-8 manifest at the archive root. Check `schemaVersion` for reader compatibility and `version` for the content release. This release uses schema 1.
+2. Start with `core` in order. Select other topics by stable `id`, `title` and `summary`. Treat `path` as relative to the manifest. Each topic's `environments` lists applicable targets. A topic does not grant capabilities or authorize actions.
+3. For each requested topic, visit its `requires` in order before including the topic itself. Include each ID once. Reject unknown IDs, broken dependencies, cycles and incompatible targets. Markdown links are reading aids and do not load content automatically.
+4. Distinguish the execution target from the client making the request. For example, a Panel user requesting a Server program and a local card needs two selections, one for `server` and one for `panel`. Keep their API scopes distinct and deduplicate the core.
+5. The host supplies live context, user preferences, available tools and response formatting. Keep credentials, personal history and live device inventories out of the bundle. Enforce access checks in the host.
 
 ## Choosing references
 
-Start each example with the two core documents.
-
-| Request | Additional topics | Expected result |
+| Request | Target and suggested topics | Expected result |
 | --- | --- | --- |
-| “How would I turn off the kitchen lights?” | `homegenie.commands` | Explain the operation without dispatching a command. |
-| “Turn off Desk” with two matching connections | `homegenie.modules`, `homegenie.commands`, `environment.panel` | Ask which connection or room identifies the target. |
-| “Show temperature on my Android dashboard” | `widgets.fundamentals`, `widgets.bindings`, `widgets.layout`, `environment.panel` | Bind an available sensor and show missing readings honestly. |
-| “Build a Server automation with a browser control” | `automation.principles`, `environment.server`, `widgets.fundamentals`, `widgets.bindings`, `environment.yot` | Align the program output and the browser binding. |
-| “Why did my lamp turn on?” | `homegenie.modules`, `automation.principles` | Use available evidence and state what remains unknown. |
+| “How do I turn off the kitchen lights?” | Any, `homegenie.commands` | Explain without dispatching a command. |
+| “Turn off Desk” with two matching connections | Panel, `panel.devices` | Resolve the target before acting. |
+| “Show the room temperature” | Panel or YoT, `examples.temperature` | Render zero correctly and distinguish it from a missing reading. |
+| “Count active lights every evening” | Server, `examples.lights` and `server.scheduling` | Separate the manual scene from its recurrence. |
+| “Show a server calculation on a browser dashboard” | Server, `server.scripting` and YoT, `yot.composition` | Match property names and units across both components. |
 
-## Editing guidelines
+## Topic directory
 
-Keep shared concepts in one place. Add platform-specific details only to the appropriate profile. Keep topic IDs stable across revisions and update the catalog when a topic changes. Use examples that work without real installation identifiers.
+### Core
 
-This draft covers the first shared topics. The complete scripting API catalog, asset inventories, provider-specific protocols, packaging and integration are outside this first edition.
+- [AI Genie](core/identity.md) — `core.identity`
+- [Working with the user](core/behavior.md) — `core.behavior`
+
+### HomeGenie
+
+- [HomeGenie concepts](knowledge/homegenie/concepts.md) — `homegenie.concepts`
+- [Resolving modules and reading state](knowledge/homegenie/modules.md) — `homegenie.modules`
+- [Device commands](knowledge/homegenie/commands.md) — `homegenie.commands`
+- [Properties, events and freshness](knowledge/homegenie/events.md) — `homegenie.events`
+
+### Automation
+
+- [Designing an automation](knowledge/automation/principles.md) — `automation.principles`
+- [Program lifecycle and companion interfaces](knowledge/automation/lifecycle.md) — `automation.lifecycle`
+- [Scheduling decisions](knowledge/automation/scheduling.md) — `automation.scheduling`
+
+### Widgets
+
+- [Widget fundamentals](knowledge/widgets/fundamentals.md) — `widgets.fundamentals`
+- [Bindings and real data](knowledge/widgets/bindings.md) — `widgets.bindings`
+- [Layout and graphics](knowledge/widgets/layout.md) — `widgets.layout`
+- [Dashboards and composite views](knowledge/widgets/dashboards.md) — `widgets.dashboards`
+- [Graphics, charts and animation](knowledge/widgets/graphics.md) — `widgets.graphics`
+- [Interactive games](knowledge/widgets/games.md) — `widgets.games`
+
+### Environment profiles
+
+- [HomeGenie Server](environments/server.md) — `environment.server`
+- [YoT](environments/yot.md) — `environment.yot`
+- [HomeGenie Panel](environments/panel.md) — `environment.panel`
+- [HomeGenie scheduling](environments/server/scheduling.md) — `server.scheduling`
+- [Coordinating programs with AI Genie](environments/server/orchestration.md) — `server.orchestration`
+- [Panel connections and controls](environments/panel/devices.md) — `panel.devices`
+- [Panel rendering and sensors](environments/panel/runtime.md) — `panel.runtime`
+- [Composing YoT dashboards](environments/yot/composition.md) — `yot.composition`
+- [HomeGenie automation programming reference](knowledge/api/automation.md) — `server.scripting`
+
+### Server API catalog
+
+- [Server scripting API index](knowledge/api/api-index.md) — `api.index`
+- [Module selection and values](knowledge/api/api-modules.md) — `api.modules`
+- [Program lifecycle and configuration](knowledge/api/api-programs.md) — `api.programs`
+- [Events and scheduler](knowledge/api/api-events.md) — `api.events`
+- [Data, settings and store](knowledge/api/api-storage.md) — `api.storage`
+- [HTTP and local API calls](knowledge/api/api-network.md) — `api.network`
+- [MQTT, KNX, TCP, UDP and serial](knowledge/api/api-protocols.md) — `api.protocols`
+
+### Examples
+
+- [Example — a room temperature card](examples/temperature.md) — `examples.temperature`
+- [Example — count active lights](examples/lights.md) — `examples.lights`
+
+## Validation and packaging
+
+Run from the repository root with Python 3.10 or later. No third-party Python packages are needed.
+
+```sh
+python3 tools/kb.py
+python3 tools/test_kb.py
+python3 tools/kb.py --pack --tag 0.1.0
+```
+
+The last command checks the proposed tag and writes `dist/ai-genie-0.1.0.zip` and its `.zip.sha256` sidecar. Omit `--tag` for a local build. The ZIP includes only the manifest and listed topics. Verify the SHA-256 digest before extraction. A checksum checks integrity, not the identity of the publisher.
+
+[GitHub Actions](.github/workflows/release.yml) checks pull requests and pushes to main. Pushing a numeric tag matching the version exactly (for example `0.1.0`, without a leading `v`) triggers publication of both files to a GitHub Release. A branch push by itself does not publish.
+
+See [source notes](SOURCES.md) for reference versions, maintenance and verification boundaries.
