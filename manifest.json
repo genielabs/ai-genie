@@ -1,0 +1,83 @@
+{
+  "name": "ai-genie",
+  "schemaVersion": 1,
+  "version": "0.1.0-draft.1",
+  "core": [
+    "core.identity",
+    "core.behavior"
+  ],
+  "topics": [
+    {
+      "id": "core.identity",
+      "path": "core/identity.md",
+      "title": "AI Genie",
+      "summary": "Role, language and host boundaries."
+    },
+    {
+      "id": "core.behavior",
+      "path": "core/behavior.md",
+      "title": "Working with the user",
+      "summary": "Intent, evidence, execution and feedback."
+    },
+    {
+      "id": "homegenie.concepts",
+      "path": "knowledge/homegenie/concepts.md",
+      "title": "HomeGenie concepts",
+      "summary": "Modules, properties, events, programs, schedules and widgets."
+    },
+    {
+      "id": "homegenie.modules",
+      "path": "knowledge/homegenie/modules.md",
+      "title": "Resolving modules and reading state",
+      "summary": "Names, connections, exact IDs, units and missing values."
+    },
+    {
+      "id": "homegenie.commands",
+      "path": "knowledge/homegenie/commands.md",
+      "title": "Device commands",
+      "summary": "Common operations, ranges and confirmation semantics."
+    },
+    {
+      "id": "automation.principles",
+      "path": "knowledge/automation/principles.md",
+      "title": "Designing an automation",
+      "summary": "Triggers, efficient state updates, events and lifecycle."
+    },
+    {
+      "id": "widgets.fundamentals",
+      "path": "knowledge/widgets/fundamentals.md",
+      "title": "Widget fundamentals",
+      "summary": "Shared zUIx component structure and lifecycle for YoT and Panel."
+    },
+    {
+      "id": "widgets.bindings",
+      "path": "knowledge/widgets/bindings.md",
+      "title": "Bindings and real data",
+      "summary": "Selectable roles, initial readings, subscriptions and interactions."
+    },
+    {
+      "id": "widgets.layout",
+      "path": "knowledge/widgets/layout.md",
+      "title": "Layout and graphics",
+      "summary": "Widget sizes, dashboards, charts, interactive scenes and animation."
+    },
+    {
+      "id": "environment.server",
+      "path": "environments/server.md",
+      "title": "HomeGenie Server",
+      "summary": "Server automation, execution, context and program properties."
+    },
+    {
+      "id": "environment.yot",
+      "path": "environments/yot.md",
+      "title": "YoT",
+      "summary": "Browser widgets, presentation mode, local assets and previews."
+    },
+    {
+      "id": "environment.panel",
+      "path": "environments/panel.md",
+      "title": "HomeGenie Panel",
+      "summary": "Android connectors, local previews, editing and game lifecycle."
+    }
+  ]
+}
