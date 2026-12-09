@@ -3,7 +3,13 @@ on:
   pull_request:
   push:
     branches: [main]
-    tags: ['[0-9]*']
+    tags: ['**']
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Existing release tag (for example 0.1.0, without v)'
+        type: string
+        required: true
 
 permissions:
   contents: read
@@ -11,33 +17,73 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.target.outputs.tag }}
     steps:
+      - name: Select release source
+        id: target
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref_type == 'tag' && !github.event.deleted)
+        env:
+          MANUAL_TAG: ${{ inputs.release_tag }}
+        run: |
+          tag="$GITHUB_REF_NAME"
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            tag="$MANUAL_TAG"
+          fi
+          if [[ ! "$tag" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Expected a release tag such as 0.1.0"
+            exit 1
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            echo "ref=refs/tags/$tag" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
+          ref: ${{ steps.target.outputs.ref || github.sha }}
           persist-credentials: false
       - run: python3 tools/kb.py
       - run: python3 tools/test_kb.py
-      - run: python3 tools/kb.py --pack
-      - run: cd dist && sha256sum -c *.zip.sha256
+      - name: Build and verify package
+        env:
+          TAG: ${{ steps.target.outputs.tag }}
+        run: |
+          args=(--pack)
+          if [[ -n "$TAG" ]]; then
+            args+=(--tag "$TAG")
+          fi
+          python3 tools/kb.py "${args[@]}"
+          cd dist
+          sha256sum -c *.zip.sha256
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: steps.target.outputs.tag != ''
+        with:
+          name: knowledge-base
+          path: |
+            dist/ai-genie-${{ steps.target.outputs.tag }}.zip
+            dist/ai-genie-${{ steps.target.outputs.tag }}.zip.sha256
+          if-no-files-found: error
+          retention-days: 7
 
   release:
     needs: validate
-    if: github.event_name == 'push' && github.ref_type == 'tag'
+    if: needs.validate.outputs.tag != ''
+    concurrency: ai-genie-release-${{ needs.validate.outputs.tag }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
-          persist-credentials: false
-      - name: Check release tag and build package
-        run: |
-          python3 tools/kb.py --pack --tag "$GITHUB_REF_NAME"
-          cd dist
-          sha256sum -c *.zip.sha256
+          name: knowledge-base
+          path: dist
       - name: Publish versioned archive and checksum
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.validate.outputs.tag }}
+        working-directory: dist
         run: |
-          gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes \
-            --title "AI Genie $GITHUB_REF_NAME" dist/*.zip dist/*.zip.sha256
+          package="ai-genie-$TAG.zip"
+          sha256sum -c "$package.sha256"
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes \
+            --title "AI Genie $TAG" "$package" "$package.sha256"

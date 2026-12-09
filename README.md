@@ -90,6 +90,8 @@ python3 tools/kb.py --pack --tag 0.1.0
 
 The last command checks the proposed tag and writes `dist/ai-genie-0.1.0.zip` and its `.zip.sha256` sidecar. Omit `--tag` for a local build. The ZIP includes only the manifest and listed topics. Verify the SHA-256 digest before extraction. A checksum checks integrity, not the identity of the publisher.
 
-[GitHub Actions](.github/workflows/release.yml) checks pull requests and pushes to main. Pushing a numeric tag matching the version exactly (for example `0.1.0`, without a leading `v`) triggers publication of both files to a GitHub Release. A branch push by itself does not publish.
+[GitHub Actions](.github/workflows/release.yml) validates pull requests and pushes to main without publishing. Pushing a tag starts the workflow. Release tags must match the tagged manifest version exactly (for example `0.1.0`, without a leading `v`). Only the validated ZIP and checksum are passed to the publishing job.
+
+To publish an existing tag that missed its release, open **Actions → Validate and release knowledge base → Run workflow**. Select **main** for the workflow definition and enter the existing tag in **release_tag**. The build checks out that tag, even if main has advanced. This operation creates a release without moving the tag or replacing an existing release.
 
 See [source notes](SOURCES.md) for reference versions, maintenance and verification boundaries.
