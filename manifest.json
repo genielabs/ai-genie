@@ -1,7 +1,7 @@
 {
   "name": "ai-genie",
   "schemaVersion": 1,
-  "version": "0.1.0",
+  "version": "0.2.3",
   "core": [
     "core.identity",
     "core.behavior"
@@ -298,13 +298,13 @@
       "id": "yot.composition",
       "path": "environments/yot/composition.md",
       "title": "Composing YoT dashboards",
-      "summary": "Loading saved components, module roles and frontend data.",
+      "summary": "YoT asset resolution, activation signals and dashboard placement.",
       "environments": [
         "yot"
       ],
       "requires": [
-        "environment.yot",
-        "widgets.dashboards"
+        "widgets.composition",
+        "environment.yot"
       ]
     },
     {
@@ -430,6 +430,79 @@
       "requires": [
         "server.scripting"
       ]
+    },
+    {
+      "id": "widgets.composition",
+      "path": "knowledge/widgets/composition.md",
+      "title": "Composing HomeGenie widgets",
+      "summary": "Child widget imports, module bindings and host API calls in YoT and Panel.",
+      "environments": [
+        "yot",
+        "panel"
+      ],
+      "requires": [
+        "widgets.fundamentals"
+      ]
+    },
+    {
+      "id": "goals.widget",
+      "path": "knowledge/goals/widget.md",
+      "title": "Widget objective example",
+      "summary": "Minimal working zuix.js widget save and widget reference topics.",
+      "environments": [
+        "server"
+      ],
+      "requires": []
+    },
+    {
+      "id": "goals.program",
+      "path": "knowledge/goals/program.md",
+      "title": "Automation objective example",
+      "summary": "Minimal manual C# program save and automation reference topics.",
+      "environments": [
+        "server"
+      ],
+      "requires": []
+    },
+    {
+      "id": "goals.dashboard",
+      "path": "knowledge/goals/dashboard.md",
+      "title": "Dashboard objective example",
+      "summary": "Minimal dashboard container and application to the selected destination.",
+      "environments": [
+        "server"
+      ],
+      "requires": []
+    },
+    {
+      "id": "goals.program-contract",
+      "path": "knowledge/goals/program-contract.md",
+      "title": "Program deployment and feedback",
+      "summary": "Program identities, compiler repair and companion widget status.",
+      "environments": [
+        "server"
+      ],
+      "requires": []
+    },
+    {
+      "id": "goals.source-reading",
+      "path": "knowledge/goals/source-reading.md",
+      "title": "Reading sources in an objective",
+      "summary": "Inputs, formats and JavaScript for run_source_script.",
+      "environments": [
+        "server"
+      ],
+      "requires": []
+    },
+    {
+      "id": "goals.widget-guide",
+      "path": "knowledge/goals/widget-guide.md",
+      "title": "HomeGenie widget authoring guide",
+      "summary": "Detailed guidance for layouts, controls, module bindings and games.",
+      "environments": [
+        "server"
+      ],
+      "requires": []
     }
   ]
 }

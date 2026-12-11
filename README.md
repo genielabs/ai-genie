@@ -2,7 +2,7 @@
 
 Shared knowledge and core instructions for AI Genie across HomeGenie Server, YoT and HomeGenie Panel.
 
-**0.1.0** is a standalone knowledge release. The package contains 33 Markdown topics and a [catalog](manifest.json). It runs no programs and changes no installed prompts. Server and Panel integration will follow the [roadmap](ROADMAP.md).
+**0.2.3** provides the shared core for HomeGenie Server. The package contains 40 Markdown topics and a [catalog](manifest.json). It runs no programs and changes no installed prompts. The Server pilot loads `core.identity` and `core.behavior`, plus `widgets.fundamentals` for widget authoring. Provider protocols stay in the host. See the [roadmap](ROADMAP.md) for Panel integration.
 
 ## Using the catalog
 
@@ -60,6 +60,7 @@ Shared knowledge and core instructions for AI Genie across HomeGenie Server, YoT
 - [Coordinating programs with AI Genie](environments/server/orchestration.md) — `server.orchestration`
 - [Panel connections and controls](environments/panel/devices.md) — `panel.devices`
 - [Panel rendering and sensors](environments/panel/runtime.md) — `panel.runtime`
+- [Composing HomeGenie widgets](knowledge/widgets/composition.md) — `widgets.composition`
 - [Composing YoT dashboards](environments/yot/composition.md) — `yot.composition`
 - [HomeGenie automation programming reference](knowledge/api/automation.md) — `server.scripting`
 
@@ -78,6 +79,15 @@ Shared knowledge and core instructions for AI Genie across HomeGenie Server, YoT
 - [Example — a room temperature card](examples/temperature.md) — `examples.temperature`
 - [Example — count active lights](examples/lights.md) — `examples.lights`
 
+## Experimental knowledge lookup
+
+Search the reference for one environment with English terms in any order. The helper builds a local index and returns up to two excerpts with their topic IDs and headings. An empty list means no passage met the matching threshold.
+
+```sh
+python3 tools/lookup.py --env server "parameter update without event"
+python3 tools/test_lookup.py
+```
+
 ## Validation and packaging
 
 Run from the repository root with Python 3.10 or later. No third-party Python packages are needed.
@@ -85,12 +95,12 @@ Run from the repository root with Python 3.10 or later. No third-party Python pa
 ```sh
 python3 tools/kb.py
 python3 tools/test_kb.py
-python3 tools/kb.py --pack --tag 0.1.0
+python3 tools/kb.py --pack --tag 0.2.3
 ```
 
-The last command checks the proposed tag and writes `dist/ai-genie-0.1.0.zip` and its `.zip.sha256` sidecar. Omit `--tag` for a local build. The ZIP includes only the manifest and listed topics. Verify the SHA-256 digest before extraction. A checksum checks integrity, not the identity of the publisher.
+The last command checks the proposed tag and writes `dist/ai-genie-0.2.3.zip` and its `.zip.sha256` sidecar. Omit `--tag` for a local build. The ZIP includes only the manifest and listed topics. Verify the SHA-256 digest before extraction. A checksum checks integrity, not the identity of the publisher.
 
-[GitHub Actions](.github/workflows/release.yml) validates pull requests and pushes to main without publishing. Pushing a tag starts the workflow. Release tags must match the tagged manifest version exactly (for example `0.1.0`, without a leading `v`). Only the validated ZIP and checksum are passed to the publishing job.
+[GitHub Actions](.github/workflows/release.yml) validates pull requests and pushes to main without publishing. Pushing a tag starts the workflow. Release tags must match the tagged manifest version exactly (for example `0.2.3`, without a leading `v`). Only the validated ZIP and checksum are passed to the publishing job.
 
 To publish an existing tag that missed its release, open **Actions → Validate and release knowledge base → Run workflow**. Select **main** for the workflow definition and enter the existing tag in **release_tag**. The build checks out that tag, even if main has advanced. This operation creates a release without moving the tag or replacing an existing release.
 

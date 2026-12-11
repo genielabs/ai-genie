@@ -23,6 +23,16 @@ class CatalogTests(unittest.TestCase):
             self.assertFalse(any(k.startswith("api.") for k in keys))
         self.assertIn("server.scripting", kb.resolve(self.index, ["examples.lights"], "server"))
 
+    def test_server_pilot_budget(self):
+        core = ["core.identity", "core.behavior"]
+        self.assertEqual(self.data["core"], core)
+        for env, keys, budget in [("server", core, 1200),
+                                  ("yot", core + ["widgets.fundamentals"], 2048)]:
+            resolved = kb.resolve(self.index, keys + keys, env)
+            self.assertEqual(resolved, keys)
+            size = sum(len((kb.ROOT / self.index[key]["path"]).read_bytes()) for key in resolved)
+            self.assertLessEqual(size, budget)
+
     def test_wrong_profile(self):
         with self.assertRaisesRegex(ValueError, "unavailable"):
             kb.resolve(self.index, ["api.events"], "panel")

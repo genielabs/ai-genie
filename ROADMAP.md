@@ -7,13 +7,14 @@ This repository starts as a common reference library. Each consumer remains usab
 - [x] Separate core instructions, shared concepts, automation, widget guidance, runtime profiles and examples.
 - [x] Import the six generated Server API references and provide a topic index.
 - [x] Define stable IDs, dependencies and environment compatibility. Add local validation, archive generation and release automation.
-- [ ] Publish the first tagged release and verify the downloadable ZIP and digest against a fresh checkout.
+- [x] Publish the first tagged release with a reproducible ZIP and SHA-256 digest.
 
 ## 0.2.0 — HomeGenie Server
 
-- [ ] Pin a verified package version. Support a local development directory without making a sibling checkout mandatory. Keep a working bundled copy.
-- [ ] Extend the Context Engine with topic selection alongside existing skill and KB directives. Preserve custom templates and the existing action contracts. Report missing topics explicitly.
-- [ ] Pilot the behavior rules and one widget topic with cloud providers and compact Lailama prompts. Compare selected IDs, duplication, prompt size and results under different context budgets.
+- [x] Pin a verified package version. Support a local development directory without making a sibling checkout mandatory. Keep a working bundled copy.
+- [x] Extend the Context Engine with topic selection alongside existing skill and KB directives. Preserve custom templates and the existing action contracts. Report missing topics explicitly.
+- [x] Pilot the behavior rules and one widget topic with cloud providers and compact Lailama prompts. Test topic order, deduplication and prompt sizes.
+- [ ] Compare live model responses under different context budgets.
 - [ ] Check that an explanation executes nothing, an unavailable reading stays unknown, and an edited widget keeps its existing bindings. Retain the previous bundle for rollback.
 
 ## 0.3.0 — HomeGenie Panel

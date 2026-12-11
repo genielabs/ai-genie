@@ -6,7 +6,7 @@ Choose a supported operation for the resolved device. The host supplies the exac
 | --- | --- |
 | `Control.On`, `Control.Off` | Request a specific power state. |
 | `Control.Toggle` | Invert the state once when inversion is the intent. |
-| `Control.Level` | Set a supported dimmer level in percent, from 0 to 100. |
+| `Control.Level/<percent>` | Set dimmer brightness from 0 to 100 percent. Direct HG API call: `<domain>/<address>/Control.Level/30`. In a widget with a resolved dimmer, use `dimmer.control('Control.Level', '30')` from the input handler. The reported `Status.Level` ranges from 0 to 1. |
 | `Control.ColorHsb` | Set hue, saturation and brightness as fractions from 0 to 1. |
 | `Thermostat.ModeSet` | Select a supported operating mode. |
 | `Thermostat.SetPointSet` | Change a supported setpoint with the appropriate temperature and unit. |
