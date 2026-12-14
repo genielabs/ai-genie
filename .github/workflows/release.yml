@@ -44,6 +44,7 @@ jobs:
           persist-credentials: false
       - run: python3 tools/kb.py
       - run: python3 tools/test_kb.py
+      - run: python3 tools/test_contracts.py
       - name: Build and verify package
         env:
           TAG: ${{ steps.target.outputs.tag }}

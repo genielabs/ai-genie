@@ -1,7 +1,7 @@
 {
   "name": "ai-genie",
   "schemaVersion": 1,
-  "version": "0.2.3",
+  "version": "0.2.4",
   "core": [
     "core.identity",
     "core.behavior"
@@ -503,6 +503,42 @@
         "server"
       ],
       "requires": []
+    },
+    {
+      "id": "panel.assets",
+      "path": "environments/panel/assets.md",
+      "title": "Panel widget assets",
+      "summary": "Local modules, Three.js loaders, animation, icons and camera previews.",
+      "environments": [
+        "panel"
+      ],
+      "requires": [
+        "environment.panel"
+      ]
+    },
+    {
+      "id": "panel.history",
+      "path": "environments/panel/history.md",
+      "title": "Panel charts and power history",
+      "summary": "Chart.js, meter samples and PowerHistory sparklines.",
+      "environments": [
+        "panel"
+      ],
+      "requires": [
+        "environment.panel"
+      ]
+    },
+    {
+      "id": "panel.bindings",
+      "path": "environments/panel/bindings.md",
+      "title": "Panel widget bindings",
+      "summary": "Trial roles, live fields, units, navigation and offline controls.",
+      "environments": [
+        "panel"
+      ],
+      "requires": [
+        "environment.panel"
+      ]
     }
   ]
 }

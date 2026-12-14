@@ -1,8 +1,8 @@
 # Panel rendering and sensors
 
-In Panel chat the nominal small, medium and big content boxes are 312 × 168, 312 × 316 and 492 × 316 CSS pixels. They can shrink. Measure the rendered container. Native card dimensions use a different coordinate system. Leave room for host controls.
+Use `settings.defaultSize` and `sizeOptions`. Named presets have a fixed size budget including padding and controls. In chat, nominal content boxes are 312 × 168 CSS px for small, 312 × 316 for medium and 492 × 316 for big, shrinking on narrow screens. Native card heights are 74sp for mini, 158sp for small and 328sp for medium and big. Use the available box rather than assuming CSS pixels and Android sp are interchangeable.
 
-The host provides local icon fonts and styles. Resolve `assets/styles/widget-ui.css` and `assets/styles/flex-layout-attribute.min.css` against the app base when required. For history on a supported bound meter, `Statistics.Field.GetData` takes a field, start and end in epoch milliseconds and a positive chart width. Inspect the returned samples before plotting.
+Use `defaultSize:''` for content-driven height (up to 560sp in the native card). Use `defaultSize:'dashboard'` for a full dashboard and let the host supply scrolling. Scope CSS and selectors to the component. Opening or rendering a component must not send device commands.
 
 Panel's creator preview allows accelerometer and gyroscope access for the draft frame. Availability still depends on the device and platform permissions. For orientation input, check for `DeviceOrientationEvent`, request permission from a user gesture where needed and listen for `deviceorientation` only during active play. Ignore invalid samples, recalibrate for a changed orientation and keep a touch alternative.
 

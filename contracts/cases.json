@@ -1,0 +1,21 @@
+{
+  "module": {"id":"Hue/1","parameters":{"Status.Level":"0.74","Status.ColorHsb":"0,1,0.74","Sensor.Temperature":"22","Thermostat.Temperature":"20"}},
+  "cases": [
+    {"name":"search_knowledge","args":{}},
+    {"name":"search_knowledge","args":{"query":"widgets.bindings"}},
+    {"name":"search_modules_by_type","args":{"type":"color"}},
+    {"name":"search_modules_by_type","args":{"type":"light","group":"Studio"}},
+    {"name":"search_modules_by_type","args":{"type":"light","room":"Studio"},"invalid":true},
+    {"name":"search_modules","args":{"terms":"Desk Lamp"}},
+    {"name":"search_parameter","args":{"id":"Hue/1"}},
+    {"name":"search_parameter","args":{"id":"Hue/1","terms":"level"}},
+    {"name":"read_parameter","args":{"id":"Hue/1","parameter":"level"},"result":{"key":"Status.Level","present":true,"value":"0.74"}},
+    {"name":"read_parameter","args":{"id":"Hue/1","parameter":"Sensor.Temperature"},"result":{"key":"Sensor.Temperature","present":true,"value":"22"}},
+    {"name":"read_parameter","args":{"id":"Hue/1","parameter":"Temperature"},"result":{"status":"ambiguous"}},
+    {"name":"read_parameter","args":{"id":"Hue/1","parameter":"Missing"},"result":{"present":false}},
+    {"name":"api_call","args":{"command":"Hue/1/Control.Level/30"}},
+    {"name":"read_parameter","args":{"id":"Hue/1"},"invalid":true},
+    {"name":"search_knowledge","args":{"query":10},"invalid":true},
+    {"name":"api_call","args":{"command":"Hue/1/Control.On","extra":"1"},"invalid":true}
+  ]
+}

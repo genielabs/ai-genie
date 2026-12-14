@@ -1,0 +1,1 @@
+Give each device the user can read or control a selectable role in settings.boundModules. Use the selected module and its real data. Show unavailable data and disable unbound controls. Omit unsupported sections or show them as unavailable. Simulate only when the user asks for it.

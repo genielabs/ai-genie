@@ -19,7 +19,10 @@ This repository starts as a common reference library. Each consumer remains usab
 
 ## 0.3.0 — HomeGenie Panel
 
-- [ ] Bundle a pinned snapshot as Android assets. Test reading the catalog with no Server connection and no network dependency for the KB.
+- [x] Share six tool schemas, parameter notes, device rules and widget binding instructions. Export host defaults and validate their compatibility.
+- [x] Use the Panel tool loop across Gemini, OpenAI and Claude. Keep provider protocols and device command validation in the host.
+
+- [x] Bundle a pinned snapshot as Android assets. The offline JVM check reads the packaged ZIP, verifies its checksum and tests Panel topic selection, paging and passage search.
 - [ ] Use the same selection and dependency rules for chat, editing and voice. Keep connector identity, demo modules, sensors and action validation local.
 - [ ] Compare the temperature example and ambiguous device names across hosts. Check rotation, missing sensors and language preservation. Replace duplicate instructions only after parity tests pass.
 

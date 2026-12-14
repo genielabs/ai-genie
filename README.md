@@ -2,7 +2,35 @@
 
 Shared knowledge and core instructions for AI Genie across HomeGenie Server, YoT and HomeGenie Panel.
 
-**0.2.3** provides the shared core for HomeGenie Server. The package contains 40 Markdown topics and a [catalog](manifest.json). It runs no programs and changes no installed prompts. The Server pilot loads `core.identity` and `core.behavior`, plus `widgets.fundamentals` for widget authoring. Provider protocols stay in the host. See the [roadmap](ROADMAP.md) for Panel integration.
+**0.2.4** includes offline Panel widget references. The package contains 43 Markdown topics and a [catalog](manifest.json). It runs no programs and changes no installed prompts. The Server pilot loads `core.identity` and `core.behavior`, plus `widgets.fundamentals` for widget authoring. Provider protocols stay in the host. See the [roadmap](ROADMAP.md) for Panel integration.
+
+## Shared tool and prompt contracts
+
+The [six tool schemas and parameter notes](contracts/tools.json) and the prompt fragments in
+`contracts/` are source files for Server and Panel. They are separate from the searchable KB.
+The [compatibility cases](contracts/cases.json) use Server IDs. Panel prefixes the connector ID
+before dispatch. Hosts retain device permissions, supported commands, module types, provider
+transport and execution. Server also owns its automation and goal protocol. Panel owns its
+component response format and local lifecycle rules.
+
+Run these commands from this repository to generate a reviewable snapshot and check both checkouts.
+
+```sh
+python3 tools/contracts.py dist/contracts
+python3 tools/contracts.py --check-server ../HomeGenie --check-panel ../homegenie-panel
+```
+
+To run the same read-back examples in both host test suites, set
+`AI_GENIE_CONTRACT_CASES` to the absolute path of `contracts/cases.json` before running
+`AiGenieKnowledgeTest` and `GenieDevicesCheck`. These checks use in-memory modules.
+
+* Panel uses `panel/GenieContract.java` in the app's `com.glabs.homegenieplus.utility` package.
+* Server uses the two defaults under `data/programs/583/`. Keep the stock 940 chat template
+  in sync for first-run migration. In the 583 script context in `homegenie-base/programs.xml`,
+  replace the marked block with `server/contract.cs.txt` and refresh the program checksum in
+  the base and ML/AI packages when the script changes. Never overwrite an installed user's prompts.
+* The exporter writes only to the staging directory. Review and commit host copies with the
+  consuming code. Both hosts work offline without this checkout. The KB release ZIP is unchanged.
 
 ## Using the catalog
 
@@ -60,6 +88,9 @@ Shared knowledge and core instructions for AI Genie across HomeGenie Server, YoT
 - [Coordinating programs with AI Genie](environments/server/orchestration.md) — `server.orchestration`
 - [Panel connections and controls](environments/panel/devices.md) — `panel.devices`
 - [Panel rendering and sensors](environments/panel/runtime.md) — `panel.runtime`
+- [Panel widget assets](environments/panel/assets.md) — `panel.assets`
+- [Panel charts and power history](environments/panel/history.md) — `panel.history`
+- [Panel widget bindings](environments/panel/bindings.md) — `panel.bindings`
 - [Composing HomeGenie widgets](knowledge/widgets/composition.md) — `widgets.composition`
 - [Composing YoT dashboards](environments/yot/composition.md) — `yot.composition`
 - [HomeGenie automation programming reference](knowledge/api/automation.md) — `server.scripting`
@@ -95,12 +126,13 @@ Run from the repository root with Python 3.10 or later. No third-party Python pa
 ```sh
 python3 tools/kb.py
 python3 tools/test_kb.py
-python3 tools/kb.py --pack --tag 0.2.3
+python3 tools/test_contracts.py
+python3 tools/kb.py --pack --tag 0.2.4
 ```
 
-The last command checks the proposed tag and writes `dist/ai-genie-0.2.3.zip` and its `.zip.sha256` sidecar. Omit `--tag` for a local build. The ZIP includes only the manifest and listed topics. Verify the SHA-256 digest before extraction. A checksum checks integrity, not the identity of the publisher.
+The last command checks the proposed tag and writes `dist/ai-genie-0.2.4.zip` and its `.zip.sha256` sidecar. Omit `--tag` for a local build. The ZIP includes only the manifest and listed topics. Verify the SHA-256 digest before extraction. A checksum checks integrity, not the identity of the publisher.
 
-[GitHub Actions](.github/workflows/release.yml) validates pull requests and pushes to main without publishing. Pushing a tag starts the workflow. Release tags must match the tagged manifest version exactly (for example `0.2.3`, without a leading `v`). Only the validated ZIP and checksum are passed to the publishing job.
+[GitHub Actions](.github/workflows/release.yml) validates pull requests and pushes to main without publishing. Pushing a tag starts the workflow. Release tags must match the tagged manifest version exactly (for example `0.2.4`, without a leading `v`). Only the validated ZIP and checksum are passed to the publishing job.
 
 To publish an existing tag that missed its release, open **Actions → Validate and release knowledge base → Run workflow**. Select **main** for the workflow definition and enter the existing tag in **release_tag**. The build checks out that tag, even if main has advanced. This operation creates a release without moving the tag or replacing an existing release.
 

@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "tools": [
+    {
+      "name": "search_modules_by_type",
+      "description": "List installed modules by type. For lights in a room use type light and group together. Light includes dimmers and color lights. A single match includes readable parameters when available.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "The module type to list."
+          },
+          "group": {
+            "type": "string",
+            "description": "Optional control group name, e.g. Studio. Matches the full name ignoring case."
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "search_modules",
+      "description": "Search installed modules by name. Returns IDs, names and rooms. A single match also includes readable parameter names when available.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "terms": {
+            "type": "string",
+            "description": "English search terms or a module name."
+          }
+        },
+        "required": [
+          "terms"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "search_parameter",
+      "description": "Find readable parameter names by full name, dotted suffix or keyword. Omit terms to list all.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Copy the full id returned by the module search, including any connector prefix."
+          },
+          "terms": {
+            "type": "string",
+            "description": "A full parameter name, dotted suffix, or English keywords."
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "read_parameter",
+      "description": "Read the current value by full parameter name or unique dotted suffix. If ambiguous, choose from the returned names.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Copy the full id returned by the module search, including any connector prefix."
+          },
+          "parameter": {
+            "type": "string",
+            "description": "The readable parameter name."
+          }
+        },
+        "required": [
+          "id",
+          "parameter"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "search_knowledge",
+      "description": "Find documented HomeGenie APIs, syntax and usage. Omit query to list topics. No live data.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "English search terms, an exact topic ID, or a returned next_query for the next page."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "api_call",
+      "description": "Execute one explicitly requested device action using the returned id and a documented command. A successful response is sufficient. Do not read parameters before or after a direct command.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "type": "string",
+            "description": "One route: <id>/<command>[/options]. Copy the complete installed id."
+          }
+        },
+        "required": [
+          "command"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "notes": {
+    "Status.Level": "Status.Level is a decimal from 0 to 1. For switchable devices, 0 means off and any value above 0 means on (0.74 = on at 74%).",
+    "Status.ColorHsb": "In Status.ColorHsb, B (brightness) is the third comma-separated value, a decimal from 0 to 1 (0.74 = 74% brightness)."
+  },
+  "panel": {
+    "api_call": "Execute one explicitly requested action. Append /Control.On, /Control.Off, /Control.Level/30, /Control.ColorHsb/0.1,1,1, a thermostat command or /Programs.Run or /Programs.Break to the complete id. A successful response is sufficient. Do not read parameters before or after a direct command."
+  }
+}
