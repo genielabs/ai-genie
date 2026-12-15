@@ -2,7 +2,7 @@
 
 Shared knowledge and core instructions for AI Genie across HomeGenie Server, YoT and HomeGenie Panel.
 
-**0.2.4** includes offline Panel widget references. The package contains 43 Markdown topics and a [catalog](manifest.json). It runs no programs and changes no installed prompts. The Server pilot loads `core.identity` and `core.behavior`, plus `widgets.fundamentals` for widget authoring. Provider protocols stay in the host. See the [roadmap](ROADMAP.md) for Panel integration.
+**0.2.6** keeps touch controls clear of gesture areas in full-screen games on Panel and YoT. The package contains 43 Markdown topics and a [catalog](manifest.json). It runs no programs and changes no installed prompts. The Server pilot loads `core.identity` and `core.behavior`, plus `widgets.fundamentals` for widget authoring. Provider protocols stay in the host. See the [roadmap](ROADMAP.md) for Panel integration.
 
 ## Shared tool and prompt contracts
 
@@ -127,12 +127,12 @@ Run from the repository root with Python 3.10 or later. No third-party Python pa
 python3 tools/kb.py
 python3 tools/test_kb.py
 python3 tools/test_contracts.py
-python3 tools/kb.py --pack --tag 0.2.4
+python3 tools/kb.py --pack --tag 0.2.6
 ```
 
-The last command checks the proposed tag and writes `dist/ai-genie-0.2.4.zip` and its `.zip.sha256` sidecar. Omit `--tag` for a local build. The ZIP includes only the manifest and listed topics. Verify the SHA-256 digest before extraction. A checksum checks integrity, not the identity of the publisher.
+The last command checks the proposed tag and writes `dist/ai-genie-0.2.6.zip` and its `.zip.sha256` sidecar. Omit `--tag` for a local build. The ZIP includes only the manifest and listed topics. Verify the SHA-256 digest before extraction. A checksum checks integrity, not the identity of the publisher.
 
-[GitHub Actions](.github/workflows/release.yml) validates pull requests and pushes to main without publishing. Pushing a tag starts the workflow. Release tags must match the tagged manifest version exactly (for example `0.2.4`, without a leading `v`). Only the validated ZIP and checksum are passed to the publishing job.
+[GitHub Actions](.github/workflows/release.yml) validates pull requests and pushes to main without publishing. Pushing a tag starts the workflow. Release tags must match the tagged manifest version exactly (for example `0.2.6`, without a leading `v`). Only the validated ZIP and checksum are passed to the publishing job.
 
 To publish an existing tag that missed its release, open **Actions → Validate and release knowledge base → Run workflow**. Select **main** for the workflow definition and enter the existing tag in **release_tag**. The build checks out that tag, even if main has advanced. This operation creates a release without moving the tag or replacing an existing release.
 

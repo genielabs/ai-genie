@@ -1,6 +1,22 @@
 {
   "module": {"id":"Hue/1","parameters":{"Status.Level":"0.74","Status.ColorHsb":"0,1,0.74","Sensor.Temperature":"22","Thermostat.Temperature":"20"}},
+  "deviceMemory": {
+    "events": [
+      {"name":"list_groups","args":{},"result":{"groups":[{"modules":[{"id":"@Hue/1"},{"id":"@Hue/2"},{"id":"@Hue/1"}],"unresolvedRefs":["@Gone/1"]}]}},
+      {"name":"search_modules","args":{},"result":{"matches":[{"id":"@Hue/3","parameters":["Status.Level"]}]}},
+      {"name":"search_modules_by_type","args":{},"result":{"modules":[{"id":"@Hue/4"}]}},
+      {"name":"read_parameter","args":{"id":"@Hue/2"},"result":{"key":"Status.Level","value":"0.74"}},
+      {"name":"api_call","args":{"command":"@Hue/1/Control.On"},"result":{"status":"accepted","outcome":"completed"}},
+      {"name":"api_call","args":{"command":"@Hue/5/Control.Off"},"result":{"error":"failed"}},
+      {"name":"search_knowledge","args":{},"result":{"id":"@Ignored/1"}}
+    ],
+    "ids":["@Hue/1","@Hue/2","@Hue/4","@Hue/3"]
+  },
   "cases": [
+    {"name":"get_system_snapshot","args":{}},
+    {"name":"get_system_snapshot","args":{"id":"Hue/1"},"invalid":true},
+    {"name":"list_groups","args":{}},
+    {"name":"list_groups","args":{"group":"Studio"},"invalid":true},
     {"name":"search_knowledge","args":{}},
     {"name":"search_knowledge","args":{"query":"widgets.bindings"}},
     {"name":"search_modules_by_type","args":{"type":"color"}},

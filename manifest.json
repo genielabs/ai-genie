@@ -1,7 +1,7 @@
 {
   "name": "ai-genie",
   "schemaVersion": 1,
-  "version": "0.2.4",
+  "version": "0.2.6",
   "core": [
     "core.identity",
     "core.behavior"
@@ -259,7 +259,7 @@
       "id": "widgets.games",
       "path": "knowledge/widgets/games.md",
       "title": "Interactive games",
-      "summary": "Input, resizing, play state and device interaction.",
+      "summary": "Full-surface games, responsive boards, input, resizing and play state.",
       "environments": [
         "yot",
         "panel"

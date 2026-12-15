@@ -6,6 +6,8 @@ A full surface uses a controller instance field such as `settings = { defaultSiz
 
 For a room view, let the sensor and switch resolve independently. Render the sensor if present even when the switch is unbound. Disable the unavailable control and keep the layout usable. A reference image supplies composition and styling, never the room's current state.
 
+For standalone games follow widgets.games. Keep the scene as large as the dashboard and fit gameplay and controls within it without page scrolling.
+
 Size an embedded component from its parent slot. Use a single owner for scrolling and test narrow portrait, landscape and a short viewport. Avoid stealing page gestures outside interactive regions. Retain the current game or chart state across resizing.
 
 Saving a reusable component and placing it on a dashboard are separate actions. Report only completed steps, including the actual destination when known.

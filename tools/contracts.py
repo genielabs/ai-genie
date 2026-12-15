@@ -45,6 +45,9 @@ def render():
                          **{key: spec["description"] for key, spec in fields.items()}}
         schemas[name] = {"fields": list(fields), "required": schema["required"]}
     schemas["search_modules_by_type"]["groupDescription"] = wording["search_modules_by_type"]["group"]
+    # Older saved prompts have no wording for this read-only tool.
+    schemas["list_groups"]["description"] = wording["list_groups"]["description"]
+    schemas["get_system_snapshot"]["description"] = wording["get_system_snapshot"]["description"]
     chat = dict(instructions=prompt("chat"), devices_shared=prompt("devices"),
                 devices_private=prompt("server-private"), tools=wording)
     objective = prompt("server-objective") + "\n\n" + prompt("bindings")
@@ -64,6 +67,8 @@ def render():
     for key in ("tools", "notes"):
         text = json.dumps(data[key], separators=(",", ":"))
         java.append(f"    static final String {key.upper()} = {json.dumps(text)};")
+    keys = "{" + ", ".join(json.dumps(key) for key in data["snapshotKeys"]) + "}"
+    java.append("    static final String[] SNAPSHOT_KEYS = " + keys + ";")
     java.append("}")
     # Program 583 is compiled in memory. Embed immutable metadata with the program
     # so upgrades do not depend on replacing a user's editable chat_prompt.json.
@@ -71,6 +76,7 @@ def render():
     for key, value in (("Schemas", schemas), ("ParameterNotes", data["notes"])):
         text = json.dumps(value, indent=2).replace('"', '""').replace('\n', '\n    ')
         cs.append(f'    internal static readonly JObject {key} = JObject.Parse(@"{text}");')
+    cs.append("    internal static readonly string[] SnapshotKeys = " + keys + ";")
     cs.append("    // End generated contract")
     return {
         "server/default_chat_prompt.json": json.dumps(chat, indent=2),

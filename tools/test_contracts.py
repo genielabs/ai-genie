@@ -56,6 +56,9 @@ class ContractTests(unittest.TestCase):
         self.assertIn(chat["instructions"], java_value("ANSWER"))
         self.assertIn(contracts.prompt("bindings"), java_value("COMPONENT"))
         self.assertIn(contracts.prompt("bindings"), files["server/default_widget_objective_prompt.md"])
+        for prompt in (java_value("COMPONENT"), files["server/default_widget_objective_prompt.md"]):
+            self.assertIn("Standalone dashboard games", prompt)
+            self.assertIn("100% width and height", prompt)
         self.assertIn("extends ControllerInstance", java_value("COMPONENT"))
         self.assertNotIn("panel.", files["server/default_widget_objective_prompt.md"])
 

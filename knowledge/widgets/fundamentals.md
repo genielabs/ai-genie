@@ -5,4 +5,5 @@ HomeGenie widgets are zuix.js components hosted by YoT and Panel. Use an HTML fr
 - Define settings on the instance. Preserve type, role IDs, bindings and size on unrelated edits.
 - In `onCreate()` access a field marked `#temperature` via `this.field('temperature')`. Use `.get()` for its DOM element. An HTML id alone is insufficient.
 - Expose click handlers via `this.declare()`. Resolve targets before acting. Creation and preview must never operate real devices automatically.
+- Standalone games fill the host at 100% width and height without page scrolling or toolbar offsets.
 - Release timers, observers, animation frames, external listeners and owned subscriptions in `onDispose()`. Guard late callbacks.
