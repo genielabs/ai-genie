@@ -1,7 +1,7 @@
 {
   "name": "ai-genie",
   "schemaVersion": 1,
-  "version": "0.2.6",
+  "version": "0.2.8",
   "core": [
     "core.identity",
     "core.behavior"
@@ -61,7 +61,7 @@
       "id": "homegenie.commands",
       "path": "knowledge/homegenie/commands.md",
       "title": "Device commands",
-      "summary": "Common operations, ranges and confirmation semantics.",
+      "summary": "Device control, module settings, Camera.GetPicture snapshots and resource discovery.",
       "environments": [
         "server",
         "yot",

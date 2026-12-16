@@ -17,9 +17,16 @@ This repository starts as a common reference library. Each consumer remains usab
 - [ ] Compare live model responses under different context budgets.
 - [ ] Check that an explanation executes nothing, an unavailable reading stays unknown, and an edited widget keeps its existing bindings. Retain the previous bundle for rollback.
 
+## 0.2.8 — Shared offline release
+
+- [x] Document standard camera snapshots, discovery of public module parameters and persistent settings through declared features.
+- [x] Align the shared tool catalog and generated defaults with Server and Panel. Keep image transport, provider selection and permissions in each host.
+- [x] Compare the release ZIP with both host copies and run the offline knowledge tests without a development checkout. Include reference search tests in CI.
+- [ ] Verify Panel against a live Lailama server. Cover chat, tool use, cancellation and server unavailability.
+
 ## 0.3.0 — HomeGenie Panel
 
-- [x] Share six tool schemas, parameter notes, device rules and widget binding instructions. Export host defaults and validate their compatibility.
+- [x] Share tool schemas, parameter notes, device rules and widget binding instructions. Export host defaults and validate their compatibility.
 - [x] Use the Panel tool loop across Gemini, OpenAI and Claude. Keep provider protocols and device command validation in the host.
 
 - [x] Bundle a pinned snapshot as Android assets. The offline JVM check reads the packaged ZIP, verifies its checksum and tests Panel topic selection, paging and passage search.

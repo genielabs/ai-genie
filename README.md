@@ -2,11 +2,11 @@
 
 Shared knowledge and core instructions for AI Genie across HomeGenie Server, YoT and HomeGenie Panel.
 
-**0.2.6** keeps touch controls clear of gesture areas in full-screen games on Panel and YoT. The package contains 43 Markdown topics and a [catalog](manifest.json). It runs no programs and changes no installed prompts. The Server pilot loads `core.identity` and `core.behavior`, plus `widgets.fundamentals` for widget authoring. Provider protocols stay in the host. See the [roadmap](ROADMAP.md) for Panel integration.
+**0.2.8** documents the standard camera API, discovery of unfamiliar module resources and source reading in interactive chat. The package contains 43 Markdown topics and a [catalog](manifest.json). It runs no programs and changes no installed prompts. Server and Panel each ship an offline copy. The hosts decide which tools and provider capabilities are available. See the [roadmap](ROADMAP.md) for integration status.
 
 ## Shared tool and prompt contracts
 
-The [six tool schemas and parameter notes](contracts/tools.json) and the prompt fragments in
+The [shared tool schemas and parameter notes](contracts/tools.json) and the prompt fragments in
 `contracts/` are source files for Server and Panel. They are separate from the searchable KB.
 The [compatibility cases](contracts/cases.json) use Server IDs. Panel prefixes the connector ID
 before dispatch. Hosts retain device permissions, supported commands, module types, provider
@@ -125,14 +125,26 @@ Run from the repository root with Python 3.10 or later. No third-party Python pa
 
 ```sh
 python3 tools/kb.py
-python3 tools/test_kb.py
-python3 tools/test_contracts.py
-python3 tools/kb.py --pack --tag 0.2.6
+python3 -m unittest discover -s tools
+python3 tools/kb.py --pack --tag 0.2.8
 ```
 
-The last command checks the proposed tag and writes `dist/ai-genie-0.2.6.zip` and its `.zip.sha256` sidecar. Omit `--tag` for a local build. The ZIP includes only the manifest and listed topics. Verify the SHA-256 digest before extraction. A checksum checks integrity, not the identity of the publisher.
+The last command checks the proposed tag and writes `dist/ai-genie-0.2.8.zip` and its `.zip.sha256` sidecar. Omit `--tag` for a local build. The ZIP includes only the manifest and listed topics. Verify the SHA-256 digest before extraction. A checksum checks integrity, not the identity of the publisher.
 
-[GitHub Actions](.github/workflows/release.yml) validates pull requests and pushes to main without publishing. Pushing a tag starts the workflow. Release tags must match the tagged manifest version exactly (for example `0.2.6`, without a leading `v`). Only the validated ZIP and checksum are passed to the publishing job.
+[GitHub Actions](.github/workflows/release.yml) validates pull requests and pushes to main without publishing. Pushing a tag starts the workflow. Release tags must match the tagged manifest version exactly (for example `0.2.8`, without a leading `v`). Only the validated ZIP and checksum are passed to the publishing job.
+
+### Checking the offline copies before release
+
+With both checkouts available, run the following from the AI Genie repository. Adjust the paths to match your workspace.
+
+```sh
+python3 tools/kb.py --pack --tag 0.2.8 --check-server ../HomeGenie --check-panel ../homegenie-panel
+python3 tools/contracts.py --check-server ../HomeGenie --check-panel ../homegenie-panel
+```
+
+The first command rebuilds the ZIP and compares its bytes with both bundled copies. It also checks Panel's checksum file. The second checks the generated prompts and tool definitions. Either host can be checked separately. Neither command changes the host checkouts.
+
+Run the Server and Panel knowledge tests with the packaged assets and no development override. Server verifies the pinned release and digest in the Context Engine. Panel opens its versioned asset and tests the topic index, search and pagination. Keep earlier archives in the release history for rollback.
 
 To publish an existing tag that missed its release, open **Actions → Validate and release knowledge base → Run workflow**. Select **main** for the workflow definition and enter the existing tag in **release_tag**. The build checks out that tag, even if main has advanced. This operation creates a release without moving the tag or replacing an existing release.
 

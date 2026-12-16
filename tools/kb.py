@@ -127,6 +127,20 @@ def package(root, data, output, tag=None):
     return archive
 
 
+def check_bundles(archive, server=None, panel=None):
+    """Compare the release with the copies shipped by the selected hosts."""
+    if server:
+        path = server / "assets/build/all/data/ai" / archive.name
+        check(path.read_bytes() == archive.read_bytes(), f"Server bundle differs: {path}")
+    if panel:
+        path = panel / "homegenie-plus/src/main/assets/ai-genie" / archive.name
+        check(path.read_bytes() == archive.read_bytes(), f"Panel bundle differs: {path}")
+        checksum = Path(str(path) + ".sha256")
+        expected = Path(str(archive) + ".sha256")
+        check(checksum.read_text().strip() == expected.read_text().strip(),
+              f"Panel checksum differs: {checksum}")
+
+
 def load():
     return json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"),
                       object_pairs_hook=unique_keys)
@@ -136,11 +150,17 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pack", action="store_true")
     parser.add_argument("--tag", help="exact release tag, without a v prefix")
+    parser.add_argument("--check-server", type=Path, help="Compare the built ZIP with a Server checkout")
+    parser.add_argument("--check-panel", type=Path, help="Compare the built ZIP and checksum with a Panel checkout")
     args = parser.parse_args()
+    if (args.check_server or args.check_panel) and not args.pack:
+        parser.error("Host bundle checks require --pack")
     if args.tag is not None and not args.pack:
         parser.error("--tag requires --pack")
     catalog = load()
     if args.pack:
-        print(package(ROOT, catalog, ROOT / "dist", args.tag))
+        archive = package(ROOT, catalog, ROOT / "dist", args.tag)
+        check_bundles(archive, args.check_server, args.check_panel)
+        print(archive)
     else:
         print(f"Validated {len(validate(catalog))} topics")

@@ -43,8 +43,7 @@ jobs:
           ref: ${{ steps.target.outputs.ref || github.sha }}
           persist-credentials: false
       - run: python3 tools/kb.py
-      - run: python3 tools/test_kb.py
-      - run: python3 tools/test_contracts.py
+      - run: python3 -m unittest discover -s tools
       - name: Build and verify package
         env:
           TAG: ${{ steps.target.outputs.tag }}

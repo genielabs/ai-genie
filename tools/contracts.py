@@ -1,5 +1,6 @@
 """Export offline AI Genie defaults. Only writes to the selected staging directory."""
 import argparse
+import re
 import json
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -46,6 +47,8 @@ def render():
         schemas[name] = {"fields": list(fields), "required": schema["required"]}
     schemas["search_modules_by_type"]["groupDescription"] = wording["search_modules_by_type"]["group"]
     # Older saved prompts have no wording for this read-only tool.
+    schemas["list_module_features"]["id"] = "Exact domain/address returned by module search."
+    schemas["list_module_features"]["description"] = wording["list_module_features"]["description"]
     schemas["list_groups"]["description"] = wording["list_groups"]["description"]
     schemas["get_system_snapshot"]["description"] = wording["get_system_snapshot"]["description"]
     chat = dict(instructions=prompt("chat"), devices_shared=prompt("devices"),
@@ -97,7 +100,19 @@ def check_hosts(files, server=None, panel=None):
             compare(data / "programs/583" / name, "server/" + name)
         compare(data / "programs/940/chat_prompt.json", "server/default_chat_prompt.json")
         source = data / "packages/homegenie/homegenie-base/programs.xml"
-        if files["server/contract.cs.txt"] not in source.read_text(encoding="utf-8"):
+        # Compare embedded JSON independently of line wrapping in the C# verbatim strings.
+        def canonical(block):
+            def normalize(match):
+                data = json.loads(match[1].replace('""', '"'), object_pairs_hook=unique_keys)
+                return json.dumps(data, ensure_ascii=False).replace('"', '""')
+            return re.sub(r'(?<=JObject\.Parse\(@")((?:[^"]|"")*)(?="\);)', normalize, block)
+
+        expected = files["server/contract.cs.txt"]
+        text = source.read_text(encoding="utf-8")
+        first, last = expected.splitlines()[0], expected.splitlines()[-1]
+        start = text.find(first)
+        end = text.find(last, start)
+        if start < 0 or end < 0 or canonical(text[start:end + len(last)]) != canonical(expected):
             raise ValueError(f"Stale contract: {source}")
     if panel:
         package = panel / "homegenie-plus/src/main/java/com/glabs/homegenieplus/utility"

@@ -57,6 +57,26 @@ class CatalogTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "path"):
                 kb.validate(self.data)
 
+    def test_host_bundles(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            archive = kb.package(kb.ROOT, self.data, root / "dist")
+            server = root / "assets/build/all/data/ai" / archive.name
+            panel = root / "homegenie-plus/src/main/assets/ai-genie" / archive.name
+            for path in (server, panel):
+                path.parent.mkdir(parents=True)
+                path.write_bytes(archive.read_bytes())
+            checksum = Path(str(panel) + ".sha256")
+            checksum.write_bytes(Path(str(archive) + ".sha256").read_bytes())
+            kb.check_bundles(archive, server=root, panel=root)
+            for path in (server, panel, checksum):
+                with self.subTest(path=path):
+                    original = path.read_bytes()
+                    path.write_bytes(b"stale")
+                    with self.assertRaises(ValueError):
+                        kb.check_bundles(archive, server=root, panel=root)
+                    path.write_bytes(original)
+
     def test_release(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp)

@@ -23,6 +23,8 @@
     {"name":"search_modules_by_type","args":{"type":"light","group":"Studio"}},
     {"name":"search_modules_by_type","args":{"type":"light","room":"Studio"},"invalid":true},
     {"name":"search_modules","args":{"terms":"Desk Lamp"}},
+    {"name":"list_module_features","args":{"id":"Hue/1"}},
+    {"name":"list_module_features","args":{},"invalid":true},
     {"name":"search_parameter","args":{"id":"Hue/1"}},
     {"name":"search_parameter","args":{"id":"Hue/1","terms":"level"}},
     {"name":"read_parameter","args":{"id":"Hue/1","parameter":"level"},"result":{"key":"Status.Level","present":true,"value":"0.74"}},
