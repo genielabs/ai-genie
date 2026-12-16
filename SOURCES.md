@@ -4,6 +4,8 @@ This catalog describes the source revisions below. It does not contain any insta
 
 ## HomeGenie Server and YoT
 
+The [enhanced cron](knowledge/automation/enhanced-crontab.md) and [Scheduler actions](knowledge/automation/scheduler-actions.md) topics follow the [Scheduler guide](https://homegenie.it/server/automation/scheduler/), Server's SchedulerService, SchedulerScriptingEngine and Automation handler, and the YoT wizard and preset actions. Use weekdays 0–6 for portability. The Server tests exercise slot boundaries, named schedules, offsets, filters and multi-day previews.
+
 The baseline is [HomeGenie fd354752](https://github.com/genielabs/HomeGenie/tree/fd354752591d7af34836effd7ab8348503269799/assets/build/all/data/ai/skills). The shared concepts and runtime profiles consolidate the core, Genie and orchestration skills, the widget guides and the scheduling reference. The [programming guide](knowledge/api/automation.md) adapts the Server automation reference. The chat action contract and the compact text protocol remain host responsibilities.
 
 The six topic files linked from the [API index](knowledge/api/api-index.md) are snapshots of the generated Doxygen references in `homegenie-core/references/`. The upstream generator is [generate-ai-api-reference.py](https://github.com/genielabs/HomeGenie/blob/fd354752591d7af34836effd7ab8348503269799/assets/deploy/linux/Doxy/generate-ai-api-reference.py). Refresh them together from a reviewed Server revision, normalize trailing whitespace only and preserve their generated content, update the revision here and review signature changes. The index and programming guide are maintained separately.

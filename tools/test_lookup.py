@@ -42,8 +42,22 @@ class LookupTests(unittest.TestCase):
         self.assertTrue(all(entry[0] in allowed for entry in panel.entries))
         self.assertNotIn("server.scripting", allowed)
 
+    def test_scheduler_topics(self):
+        for terms, topic, example in [
+            ("enhanced cron solar sunset offset", "automation.enhanced-crontab", "@SolarTimes.Sunset+30"),
+            ("scheduler onPrevious onNext", "automation.scheduler-actions", "$$.onPrevious()"),
+            ("Scheduling.ListOccurrences", "server.scheduling", "Unix milliseconds"),
+            ("Genie Command Request.Execute", "automation.scheduler-actions", "600 seconds"),
+        ]:
+            with self.subTest(terms=terms):
+                matches = self.server.lookup(terms)
+                self.assertTrue(any(hit["topic"] == topic and example in hit["text"]
+                                    for hit in matches), matches)
+
     def test_solar_schedule(self):
-        self.assertEqual(self.server.lookup("solar sunset schedule")[0]["topic"], "automation.scheduling")
+        hit = self.server.lookup("solar sunset schedule")[0]
+        self.assertEqual(hit["topic"], "automation.enhanced-crontab")
+        self.assertIn("@SolarTimes.Sunset", hit["text"])
 
 
 if __name__ == "__main__":

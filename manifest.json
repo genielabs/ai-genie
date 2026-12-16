@@ -1,7 +1,7 @@
 {
   "name": "ai-genie",
   "schemaVersion": 1,
-  "version": "0.2.8",
+  "version": "0.2.9",
   "core": [
     "core.identity",
     "core.behavior"
@@ -200,6 +200,32 @@
       ],
       "requires": [
         "automation.principles"
+      ]
+    },
+    {
+      "id": "automation.enhanced-crontab",
+      "path": "knowledge/automation/enhanced-crontab.md",
+      "title": "HomeGenie enhanced cron",
+      "summary": "Cron fields, solar offsets, named events, ranges and occurrence previews.",
+      "environments": [
+        "server",
+        "yot"
+      ],
+      "requires": [
+        "automation.scheduling"
+      ]
+    },
+    {
+      "id": "automation.scheduler-actions",
+      "path": "knowledge/automation/scheduler-actions.md",
+      "title": "Scheduler actions",
+      "summary": "Bound modules, slot boundaries, presets, JavaScript and background Genie commands.",
+      "environments": [
+        "server",
+        "yot"
+      ],
+      "requires": [
+        "automation.scheduling"
       ]
     },
     {

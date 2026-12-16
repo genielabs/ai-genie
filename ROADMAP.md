@@ -24,6 +24,13 @@ This repository starts as a common reference library. Each consumer remains usab
 - [x] Compare the release ZIP with both host copies and run the offline knowledge tests without a development checkout. Include reference search tests in CI.
 - [ ] Verify Panel against a live Lailama server. Cover chat, tool use, cancellation and server unavailability.
 
+## 0.2.9 — HomeGenie scheduling
+
+- [x] Document enhanced cron, occurrence previews, bindings, JavaScript and Genie Command. Test example expressions and slot actions against the Server implementation.
+- [x] Ship the verified offline archive with Server and check topic lookup and prompt budgets.
+- [ ] Expose native schedule discovery, preview and management tools. Verify save and edit round trips in YoT.
+- [ ] Align Panel after defining its scheduling capabilities.
+
 ## 0.3.0 — HomeGenie Panel
 
 - [x] Share tool schemas, parameter notes, device rules and widget binding instructions. Export host defaults and validate their compatibility.
@@ -38,6 +45,17 @@ This repository starts as a common reference library. Each consumer remains usab
 - [ ] Extend existing context requests with a bounded list of topic IDs and provide an equivalent flow in Panel. Allow discovery by summary and return only relevant references.
 - [ ] Enforce scope, context budgets and lookup limits. Reject paths and unsupported IDs. Verify behavior after a provider change, tool errors and repeated requests.
 - [ ] Evaluate common cases across providers. Measure context size, latency and correct behavior against the baseline. Keep knowledge lookup separate from permissions to act.
+
+## Future work — generated assets and portable creations (2026-12-16)
+
+- [ ] G1. Specify shared logical asset references for HG and Panel. Start with images and audio. Allow later textures, video and 3D assets. Keep binary data out of model transcripts.
+- [ ] G2. Resolve draft assets in chat and previews. Support selective replacement, history, save, copy, export, import and cleanup without breaking older versions. Validate against HG widget archives and managed packages.
+- [ ] G3. Add a capability-based `generate_image` tool. Start with OpenAI and Gemini image providers, independent of the conversation model. Return an asset reference, dimensions and media type. Allow optional visual inspection by capable models.
+- [ ] G4. Expose provider, model, quality, cost limits, cancellation and progress with thumbnails. Show where prompts and references go. Never fall back from local processing to a cloud provider automatically.
+- [ ] G5. Benchmark local generation on Vulkan for latency, peak memory, coexistence with speech and Lailama, output quality and model redistribution terms. Compare stable-diffusion.cpp, ComfyUI and ONNX Runtime. Run feasibility tests independently of cloud integration.
+- [ ] G6. Prototype an independent HG image generation service with queueing, cancellation, model status, lazy loading, idle unload and process isolation. Support a dedicated server. Evaluate runtime generation from widget actions separately, with explicit permissions and quotas.
+- [ ] G7. Let Lailama orchestrate the tool through existing tool rounds. Prove offline generation, reuse and revision of assets. Test unavailable services and recovery with no cloud traffic.
+- [ ] MCP pilot. Assemble an illustrated news edition or an original narrated comic from a script, timed scenes, audio and widgets. Validate the package and render a public preview with sample data. Keep human approval for distribution and activation. The same packaging workflow must work with manually authored content.
 
 ## Beyond 0.4 — Master Control Program
 
