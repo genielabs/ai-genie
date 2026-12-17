@@ -28,8 +28,15 @@ This repository starts as a common reference library. Each consumer remains usab
 
 - [x] Document enhanced cron, occurrence previews, bindings, JavaScript and Genie Command. Test example expressions and slot actions against the Server implementation.
 - [x] Ship the verified offline archive with Server and check topic lookup and prompt budgets.
-- [ ] Expose native schedule discovery, preview and management tools. Verify save and edit round trips in YoT.
-- [ ] Align Panel after defining its scheduling capabilities.
+- [x] Expose native Server schedule discovery, preview and management tools.
+- [ ] Verify save and edit round trips in YoT and Panel.
+
+## 0.2.10 — Panel schedule inspection
+
+- [x] Share enhanced cron and Scheduler actions with Panel. Read schedules and preview occurrences on enabled HomeGenie Servers using the server clock.
+- [x] Support schedule inspection and verified create, edit, enable, disable and delete operations on Server and Mini from Panel.
+- [x] Discover host action templates and synchronize Panel Wizard data with cron and script on save.
+- [ ] Verify bidirectional edits in the running Panel and YoT UIs.
 
 ## 0.3.0 — HomeGenie Panel
 

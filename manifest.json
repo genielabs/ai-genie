@@ -1,7 +1,7 @@
 {
   "name": "ai-genie",
   "schemaVersion": 1,
-  "version": "0.2.9",
+  "version": "0.2.10",
   "core": [
     "core.identity",
     "core.behavior"
@@ -209,7 +209,8 @@
       "summary": "Cron fields, solar offsets, named events, ranges and occurrence previews.",
       "environments": [
         "server",
-        "yot"
+        "yot",
+        "panel"
       ],
       "requires": [
         "automation.scheduling"
@@ -222,7 +223,8 @@
       "summary": "Bound modules, slot boundaries, presets, JavaScript and background Genie commands.",
       "environments": [
         "server",
-        "yot"
+        "yot",
+        "panel"
       ],
       "requires": [
         "automation.scheduling"

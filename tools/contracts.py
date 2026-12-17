@@ -22,7 +22,8 @@ def load():
     if data["version"] != 1:
         raise ValueError("Unsupported tool contract")
     names = set()
-    for tool in data["tools"]:
+    data["panelTools"] = json.loads((SOURCE / "panel-tools.json").read_text(encoding="utf-8"), object_pairs_hook=unique_keys)
+    for tool in data["tools"] + data["panelTools"]:
         name, schema = tool["name"], tool["parameters"]
         fields, required = schema["properties"], schema["required"]
         if (not name or name in names or not tool["description"].strip()
@@ -57,6 +58,7 @@ def render():
     for tool in data["tools"]:
         if tool["name"] in data["panel"]:
             tool["description"] = data["panel"][tool["name"]]
+    data["tools"].extend(data["panelTools"])
     panel = {
         "ANSWER": "\n".join(map(prompt, ("chat", "devices", "panel-answer"))),
         "COMPONENT": "\n".join(map(prompt, ("panel-component", "bindings", "panel-topics"))),

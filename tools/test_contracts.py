@@ -44,6 +44,11 @@ class ContractTests(unittest.TestCase):
         self.assertIn("Status.ColorHsb", csharp_value("ParameterNotes"))
         schemas = csharp_value("Schemas")
         tools = json.loads(java_value("TOOLS"))
+        extra = contracts.load()["panelTools"]
+        self.assertEqual([t["name"] for t in extra], ["list_schedules", "get_schedule", "list_schedule_occurrences",
+                         "save_schedule", "set_schedule_enabled", "delete_schedule"])
+        self.assertEqual(tools[-len(extra):], extra)
+        tools = tools[:-len(extra)]
         self.assertEqual(list(schemas), [tool["name"] for tool in tools])
         for tool in tools:
             name = tool["name"]
