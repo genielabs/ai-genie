@@ -25,6 +25,15 @@ class LookupTests(unittest.TestCase):
                 self.assertEqual(hit["topic"], "server.scripting")
                 self.assertIn('Program.Parameter("name").Value', hit["text"])
 
+    def test_option_lookup_explains_setup_callback(self):
+        hits = self.server.lookup("Program.AddOption configuration option")
+        self.assertTrue(any("Program.Setup" in hit["text"] and "AddOption" in hit["text"] for hit in hits))
+
+    def test_portable_widget_assets(self):
+        for env in ("yot", "panel"):
+            hits = Index(kb.ROOT, self.catalog, env).lookup("portable widget assets this.resource")
+            self.assertTrue(any("this.resource(" in hit["text"] for hit in hits), env)
+
     def test_unmatched_and_empty_input(self):
         for query in ("", "the of", "quasiflux nebula", '{"bad": true}', "a"*513):
             with self.subTest(query=query):

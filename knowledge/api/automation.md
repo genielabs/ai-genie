@@ -6,7 +6,7 @@ Programs may run on resource-constrained systems such as Raspberry Pi. Keep CPU 
 
 ## Setup, Main and Context
 
-The scheduler evaluates Setup repeatedly. Put one-time configuration (`Program.AddOption`, `Program.AddFeature`, `Program.UseWidget`) inside `Program.Setup(() => { ... });`. Put execution conditions outside that callback.
+The scheduler evaluates Setup repeatedly. Put one-time configuration (`Program.AddOption`, `Program.AddFeature`, `Program.UseWidget`) inside `Program.Setup(() => { ... });`. Keep Program.Run(...) and execution conditions outside that callback. Declare every active option in the same callback. HG removes previously declared options omitted from that callback. When retiring the last option, retain an empty callback for cleanup.
 
 - Persistent polling: Setup calls `Program.Run()`. Main stays in `while (Program.IsRunning)` and includes `Pause(seconds)` on every iteration. Do not also call `Program.GoBackground()` for that loop.
 - Event listeners: Setup calls `Program.Run()`. Main registers handlers and calls `Program.GoBackground()` to keep them alive.
@@ -72,7 +72,9 @@ Expose configurable preferences and secrets with `Program.AddOption` inside `Pro
 For a number, use a slider. This example accepts integers from 1 to 10 and defaults to 3. Read the value with `Program.Option("MaxItemsPerFeed").Value` and validate the range in the program if needed. YoT does not render `input:number` or `number` fields.
 
 ```csharp
-Program.AddOption("MaxItemsPerFeed", "3", "Maximum items per feed", "slider:1:10:1");
+Program.Setup(() => {
+    Program.AddOption("MaxItemsPerFeed", "3", "Maximum items per feed", "slider:1:10:1");
+});
 ```
 
 Backend code calls `Api.Call`; widgets call `this.apiCall` and unwrap `data.response`. Do not confuse these APIs. To publish live values on the program module, use `Program.Emit(propertyName, value)`. Keep property names, addresses, types and units consistent with dependent widgets and emit initial values promptly.

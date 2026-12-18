@@ -21,3 +21,5 @@ Standalone dashboard games fill the entire host box edge to edge, including in p
 Games must support touch without devices. Release resources on disposal. For preview errors, use the
 reported path, stage or source location to repair the cause. Propagate initialization errors with their
 original message when rendering cannot continue. Respect a successful fallback.
+
+For confirmed widget files use this.resource('audio/01.wav') with the path relative to the component's same-name folder. Preserve existing paths. Never invent files or claim the source editor uploaded binaries. If a required file is missing, ask for it or use a self-contained alternative.

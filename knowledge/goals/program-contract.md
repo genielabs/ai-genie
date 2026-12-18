@@ -1,5 +1,7 @@
 # Program deployment and feedback
 
+For HG automation programs, the setup field runs repeatedly. Declare all options and features together inside a single Program.Setup callback (C# example: `Program.Setup(() => { Program.AddOption(...); });`). Keep Program.Run(...) and trigger conditions outside it. Only the callback reconciles obsolete options.
+
 When automation capability is enabled, save_program is also allowed: name is a stable key that starts with a lowercase letter (a-z) and uses only a-z, 0-9 and hyphens; program={name,language,setup,main,context} contains complete sources.
 The host chooses create/update and the real program ID. Never specify program_id or change the logical slug during compiler repair.
 Update only a supplied program. If the user requests a different existing program, ask them to select it in the program editor or revise its owning objective. Do not create a replacement copy.

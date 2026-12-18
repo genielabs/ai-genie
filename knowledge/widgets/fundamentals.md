@@ -1,6 +1,6 @@
 # Widget fundamentals
 
-HomeGenie widgets are zuix.js components hosted by YoT and Panel. Use an HTML fragment, scoped CSS and a JavaScript class extending `ControllerInstance`. Keep queries local and user strings as text. Use documented local assets and the host's output format.
+YoT and Panel host zuix.js widgets. Return HTML, scoped CSS and a JavaScript class extending `ControllerInstance`. Keep queries local and user strings as text. Use documented local assets. Resolve confirmed widget files via this.resource('audio/01.wav'). See widgets.composition.
 
 - Define settings on the instance. Preserve type, role IDs, bindings and size on unrelated edits.
 - In `onCreate()` access a field marked `#temperature` via `this.field('temperature')`. Use `.get()` for its DOM element. An HTML id alone is insufficient.

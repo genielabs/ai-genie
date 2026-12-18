@@ -1,7 +1,7 @@
 {
   "name": "ai-genie",
   "schemaVersion": 1,
-  "version": "0.2.10",
+  "version": "0.2.11",
   "core": [
     "core.identity",
     "core.behavior"
@@ -463,7 +463,7 @@
       "id": "widgets.composition",
       "path": "knowledge/widgets/composition.md",
       "title": "Composing HomeGenie widgets",
-      "summary": "Child widget imports, module bindings and host API calls in YoT and Panel.",
+      "summary": "Widget assets, this.resource paths, nested components and module bindings in YoT and Panel.",
       "environments": [
         "yot",
         "panel"

@@ -38,6 +38,13 @@ This repository starts as a common reference library. Each consumer remains usab
 - [x] Discover host action templates and synchronize Panel Wizard data with cron and script on save.
 - [ ] Verify bidirectional edits in the running Panel and YoT UIs.
 
+## 0.2.11 — Portable widget resources
+
+- [ ] Teach AI Genie the HG Server Widgets helper in the automation KB and examples (Widgets.WithName in C#, $$.widgets in JavaScript, hg.Widgets in Python). Cover ListFiles, FileExists, ReadFile/ReadText, WriteFile (text and bytes), DeleteFile, widget-relative paths and publishing media before manifests/indexes. Verify against Doxygen and update KB pins on release.
+
+- [x] Document same-name resource directories, native child controllers and host-mounted resource resolution.
+- [x] Align the default authoring instructions in Server and Panel. Preserve existing file paths and avoid implying that generated source includes binary files.
+
 ## 0.3.0 — HomeGenie Panel
 
 - [x] Share tool schemas, parameter notes, device rules and widget binding instructions. Export host defaults and validate their compatibility.

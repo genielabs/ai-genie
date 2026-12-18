@@ -41,3 +41,7 @@ Use `const {animate} = await import(new URL('assets/js/animejs/anime.esm.min.js'
 - Shared stylesheets are available at `assets/styles/widget-ui.css` and `assets/styles/flex-layout-attribute.min.css`. Resolve them against the app base when the component needs these styles.
 - Local weather icons use `assets/widgets/weather/images/line/<code>.svg`. Codes 01, 02, 03, 04, 09, 10, 11, 13 and 50 each have day and night variants, for example `01d.svg` and `10n.svg`.
 - Read a camera through its bound module with `control('Camera.GetPicture')`. The Security widget demonstrates the command. The local trial connector supplies two static demo frames. A real camera supplies its own response.
+
+## Portable component files
+
+For confirmed files shipped with a widget use this.resource('images/cover.svg') in a mounted controller. The path is relative to that component's same-name directory. This is separate from application modules above. Check widgets.composition for native children. Include every owned file in the catalog files list. Do not rely on external URLs, the original server or an unconfirmed file in a new draft.

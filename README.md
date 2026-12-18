@@ -2,7 +2,7 @@
 
 Shared knowledge and core instructions for AI Genie across HomeGenie Server, YoT and HomeGenie Panel.
 
-**0.2.10** adds offline Scheduler documentation and verified schedule management in Panel for HomeGenie Server and Mini. The package contains 45 Markdown topics and a [catalog](manifest.json). It runs no programs and changes no installed prompts. Server and Panel each ship an offline copy. The hosts decide which tools and provider capabilities are available. See the [roadmap](ROADMAP.md) for integration status.
+**0.2.11** documents portable widget resources and nested components for YoT and Panel. The package contains 45 Markdown topics and a [catalog](manifest.json). It runs no programs and changes no installed prompts. Server and Panel each ship an offline copy. The hosts decide which tools and provider capabilities are available. See the [roadmap](ROADMAP.md) for integration status.
 
 ## Shared tool and prompt contracts
 
@@ -126,23 +126,23 @@ Run from the repository root with Python 3.10 or later. No third-party Python pa
 ```sh
 python3 tools/kb.py
 python3 -m unittest discover -s tools
-python3 tools/kb.py --pack --tag 0.2.10
+python3 tools/kb.py --pack --tag 0.2.11
 ```
 
-The last command checks the proposed tag and writes `dist/ai-genie-0.2.10.zip` and its `.zip.sha256` sidecar. Omit `--tag` for a local build. The ZIP includes only the manifest and listed topics. Verify the SHA-256 digest before extraction. A checksum checks integrity, not the identity of the publisher.
+The last command checks the proposed tag and writes `dist/ai-genie-0.2.11.zip` and its `.zip.sha256` sidecar. Omit `--tag` for a local build. The ZIP includes only the manifest and listed topics. Verify the SHA-256 digest before extraction. A checksum checks integrity, not the identity of the publisher.
 
-[GitHub Actions](.github/workflows/release.yml) validates pull requests and pushes to main without publishing. Pushing a tag starts the workflow. Release tags must match the tagged manifest version exactly (for example `0.2.10`, without a leading `v`). Only the validated ZIP and checksum are passed to the publishing job.
+[GitHub Actions](.github/workflows/release.yml) validates pull requests and pushes to main without publishing. Pushing a tag starts the workflow. Release tags must match the tagged manifest version exactly (for example `0.2.11`, without a leading `v`). Only the validated ZIP and checksum are passed to the publishing job.
 
 ### Checking the offline copies before release
 
 With both checkouts available, run the following from the AI Genie repository. Adjust the paths to match your workspace.
 
 ```sh
-python3 tools/kb.py --pack --tag 0.2.10 --check-panel ../homegenie-panel
+python3 tools/kb.py --pack --tag 0.2.11 --check-panel ../homegenie-panel
 python3 tools/contracts.py --check-server ../HomeGenie --check-panel ../homegenie-panel
 ```
 
-The first command verifies the Panel archive and checksum. Server still pins 0.2.9. The second checks the generated prompts and tool definitions. Either host can be checked separately. Neither command changes the host checkouts.
+The first command verifies the Panel archive and checksum. Check the Server archive with --check-server as well. The second checks the generated prompts and tool definitions. Either host can be checked separately. Neither command changes the host checkouts.
 
 Run the Server and Panel knowledge tests with the packaged assets and no development override. Server verifies the pinned release and digest in the Context Engine. Panel opens its versioned asset and tests the topic index, search and pagination. Keep earlier archives in the release history for rollback.
 
