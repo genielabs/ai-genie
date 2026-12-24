@@ -45,6 +45,14 @@ This repository starts as a common reference library. Each consumer remains usab
 - [x] Document same-name resource directories, native child controllers and host-mounted resource resolution.
 - [x] Align the default authoring instructions in Server and Panel. Preserve existing file paths and avoid implying that generated source includes binary files.
 
+## 0.2.12 — Widget bindings
+
+- [x] Show the initial reading, field subscription and user-triggered dimmer commands together.
+
+## 0.2.13 — Widget handlers and sizing
+
+- [x] Use zuix event arguments and fit fixed-size cards to their container.
+
 ## 0.3.0 — HomeGenie Panel
 
 - [x] Share tool schemas, parameter notes, device rules and widget binding instructions. Export host defaults and validate their compatibility.

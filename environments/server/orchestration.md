@@ -2,6 +2,14 @@
 
 Use cooperating programs when the task needs independent lifecycles or reusable services. Discover existing helpers first. Preserve stable names and resolve the current program IDs. Pass only the data required by the next step.
 
+## Provider readiness
+
+Use `System.Utility/AiGenie/Provider.Status` for the default provider or append `/<programId>` for an explicit selection. This is a read-only check. It does not call the model or validate credentials with a cloud service.
+
+The response contains `Id`, `Name`, `ModuleId` (provider), `SettingsModuleId` (AI Genie), `Enabled`, `Configured`, `Ready`, `CanGenerate`, `CanExecute` and `Reason`. Treat a missing service or invalid result as unavailable. Check `Ready` and the capability for the intended operation. A configured local model can still be loading. A stored cloud key can be invalid. Check the actual request result and respect execution permissions.
+
+Use the default provider's `Provider.Status` event on the AI Genie program module to refresh dependent features. The value is a JSON snapshot. Read the status once on startup and again before starting a job, including scheduled runs. Avoid periodic checks. The event tracks the default selection only. Keep unrelated features available and never expose credentials in UI or events.
+
 ## Independent requests
 
 The service prefix is `System.Utility/AiGenie/`. Send a version 1 request. Omit `providerId` for the configured default. When explicitly selecting a provider, use its known program ID.

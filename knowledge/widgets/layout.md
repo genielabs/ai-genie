@@ -1,6 +1,6 @@
 # Layout and graphics
 
-Use the host's size presets for cards. Fit content, padding and controls inside the available space. For a full dashboard component, use `defaultSize: 'dashboard'` and an empty `sizeOptions` array in its instance settings. Preserve an explicitly requested format.
+Use the host's size presets for cards. Fixed presets: fill the available height. Use height:100% on :host and the root card, box-sizing:border-box on the card. Adapt controls and gaps to the smallest supported height. For a full dashboard component, use `defaultSize: 'dashboard'` and an empty `sizeOptions` array in its instance settings. Preserve an explicitly requested format.
 
 Measure the component's actual content area. A chart, canvas or scene may occupy only a small portion of the window. Recompute drawing dimensions and input coordinates when its container changes. Keep application state separate from drawing dimensions so resizing does not reset a session.
 
