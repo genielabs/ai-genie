@@ -6,6 +6,7 @@ Use a known standard operation directly. When a module is unfamiliar, discover i
 
 For a request about the current state, use a supplied reading or ask the host for it if available. A list of supported fields tells you what can be queried. Check the value, unit, freshness and source before interpreting it. If only a stored value is available, describe it as the last known reading.
 
+- HomeGenie stores Sensor.Temperature in Celsius unless the source explicitly states otherwise. Do not ask for a unit just because Sensor.Temperature.Unit is absent. A request for Fahrenheit changes the display only.
 - Treat missing, stale, unavailable and zero as distinct cases. A temperature of zero is a valid observation.
 - A power reading in watts describes a rate of energy use. Consumption over a period requires energy data or an appropriate integration over time.
 - A dimmer may expose `Status.Level` as a fraction. When the contract specifies 0–1, display 0.42 as 42%. Verify the scale separately for commands.

@@ -2,7 +2,7 @@
 
 Shared knowledge and core instructions for AI Genie across HomeGenie Server, YoT and HomeGenie Panel.
 
-**0.2.13** corrects event arguments and fixed-size widget layout for YoT and Panel. The package contains 45 Markdown topics and a [catalog](manifest.json). It runs no programs and changes no installed prompts. Server and Panel each ship an offline copy. The hosts decide which tools and provider capabilities are available. See the [roadmap](ROADMAP.md) for integration status.
+**0.2.19** adds zuix.js recipes for widget controllers and guidance for games and graphics. The package contains 46 Markdown topics and a [catalog](manifest.json). It runs no programs and changes no installed prompts. Server and Panel each ship an offline copy. The hosts decide which tools and provider capabilities are available. See the [roadmap](ROADMAP.md) for integration status.
 
 ## Shared tool and prompt contracts
 
@@ -77,6 +77,7 @@ To run the same read-back examples in both host test suites, set
 - [Layout and graphics](knowledge/widgets/layout.md) — `widgets.layout`
 - [Dashboards and composite views](knowledge/widgets/dashboards.md) — `widgets.dashboards`
 - [Graphics, charts and animation](knowledge/widgets/graphics.md) — `widgets.graphics`
+- [zuix.js widget recipes](knowledge/widgets/zuix.md) — `widgets.zuix`
 - [Interactive games](knowledge/widgets/games.md) — `widgets.games`
 
 ### Environment profiles
@@ -126,19 +127,20 @@ Run from the repository root with Python 3.10 or later. No third-party Python pa
 ```sh
 python3 tools/kb.py
 python3 -m unittest discover -s tools
-python3 tools/kb.py --pack --tag 0.2.13
+node --test tools/temperature.test.cjs
+python3 tools/kb.py --pack --tag 0.2.19
 ```
 
-The last command checks the proposed tag and writes `dist/ai-genie-0.2.13.zip` and its `.zip.sha256` sidecar. Omit `--tag` for a local build. The ZIP includes only the manifest and listed topics. Verify the SHA-256 digest before extraction. A checksum checks integrity, not the identity of the publisher.
+The last command checks the proposed tag and writes `dist/ai-genie-0.2.19.zip` and its `.zip.sha256` sidecar. Omit `--tag` for a local build. The ZIP includes only the manifest and listed topics. Verify the SHA-256 digest before extraction. A checksum checks integrity, not the identity of the publisher.
 
-[GitHub Actions](.github/workflows/release.yml) validates pull requests and pushes to main without publishing. Pushing a tag starts the workflow. Release tags must match the tagged manifest version exactly (for example `0.2.13`, without a leading `v`). Only the validated ZIP and checksum are passed to the publishing job.
+[GitHub Actions](.github/workflows/release.yml) validates pull requests and pushes to main without publishing. Pushing a tag starts the workflow. Release tags must match the tagged manifest version exactly (for example `0.2.19`, without a leading `v`). Only the validated ZIP and checksum are passed to the publishing job.
 
 ### Checking the offline copies before release
 
 With both checkouts available, run the following from the AI Genie repository. Adjust the paths to match your workspace.
 
 ```sh
-python3 tools/kb.py --pack --tag 0.2.13 --check-server ../HomeGenie
+python3 tools/kb.py --pack --tag 0.2.19 --check-server ../HomeGenie
 python3 tools/contracts.py --check-server ../HomeGenie --check-panel ../homegenie-panel
 ```
 

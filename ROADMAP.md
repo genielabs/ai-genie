@@ -53,6 +53,30 @@ This repository starts as a common reference library. Each consumer remains usab
 
 - [x] Use zuix event arguments and fit fixed-size cards to their container.
 
+## 0.2.14 — Widget timestamps
+
+- [x] Distinguish YoT ModuleField timestamps from tool response times.
+
+## 0.2.15 — Widget device selection and readings
+
+- [x] Preselect known modules and distinguish device names, field values and measurement units.
+
+## 0.2.16 — Temperature display
+
+- [x] Document the default source scale and test the temperature card with user preferences.
+
+## 0.2.17 — Widget DOM access
+
+- [x] Distinguish controller queries, DOM elements and module fields.
+
+## 0.2.18 — Hybrid widgets
+
+- [x] Document card presets, dashboard discovery and responsive layout for dual-purpose components.
+
+## 0.2.19 — Widget controllers and games
+
+- [x] Add zuix.js recipes for rendering, input and controller lifecycle. Refine the graphics and game guidance.
+
 ## 0.3.0 — HomeGenie Panel
 
 - [x] Share tool schemas, parameter notes, device rules and widget binding instructions. Export host defaults and validate their compatibility.

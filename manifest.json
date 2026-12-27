@@ -1,7 +1,7 @@
 {
   "name": "ai-genie",
   "schemaVersion": 1,
-  "version": "0.2.13",
+  "version": "0.2.19",
   "core": [
     "core.identity",
     "core.behavior"
@@ -95,6 +95,19 @@
         "panel"
       ],
       "requires": []
+    },
+    {
+      "id": "widgets.zuix",
+      "path": "knowledge/widgets/zuix.md",
+      "title": "zuix.js widget recipes",
+      "summary": "Fields, model(), ZxQuery, DOM updates, events and visibility directives with examples.",
+      "environments": [
+        "yot",
+        "panel"
+      ],
+      "requires": [
+        "widgets.fundamentals"
+      ]
     },
     {
       "id": "widgets.bindings",
@@ -260,7 +273,7 @@
       "id": "widgets.dashboards",
       "path": "knowledge/widgets/dashboards.md",
       "title": "Dashboards and composite views",
-      "summary": "Component roles, layout, embedded views and edits.",
+      "summary": "Dashboard-only and hybrid widgets, card presets, component roles and embedded views.",
       "environments": [
         "yot",
         "panel"
@@ -339,7 +352,7 @@
       "id": "examples.temperature",
       "path": "examples/temperature.md",
       "title": "Example — a room temperature card",
-      "summary": "Read and subscribe to a real temperature without inventing a default.",
+      "summary": "Display temperature readings in the preferred unit and handle missing values.",
       "environments": [
         "yot",
         "panel"
