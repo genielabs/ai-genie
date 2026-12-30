@@ -1,5 +1,10 @@
 # HomeGenie enhanced cron
 
+## Solar time questions
+
+Use the server's configured location and local date. “What time does the sun rise tomorrow?” (“A che ora sorge domani il sole?”) means sunrise. Preview `@SolarTimes.Sunrise` using the read-only scheduler preview, start at tomorrow's local midnight (`yyyy-MM-dd 00:00`) and use 24 hours (adjust for daylight saving). For “When does the sun set today?” use `@SolarTimes.Sunset` from today's midnight. Solar noon uses `@SolarTimes.SolarNoon`.
+Read the occurrence matching the requested date and report its local time. If missing, say so. Never create or save a schedule for a time question. A date-only agenda lists configured events and a weather reading may refer to another day.
+
 ## Time and fields
 
 Use the executing server's local calendar and configured location. Five space-separated fields mean minute (0–59), hour (0–23), day of month (1–31), month (1–12), weekday (0–6, Sunday 0). There is no seconds or year field. A dated cron expression can recur next year. Use the host's one-time scheduling path for a single future action.

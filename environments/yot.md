@@ -4,6 +4,6 @@ YoT renders HomeGenie components in a browser. Resolve bundled resources relativ
 
 When the host offers a presentation widget, it can illustrate an answer inside the conversation. A reusable preview has a separate save or installation step. Applying a dashboard to a target is another action with its own authorization.
 
-For an unsized widget that should follow the chat width, YoT supports `fillWidth: true` with an empty default size and empty size options. Fixed presets and the dashboard grid have their own sizing rules.
+For an unsized widget that should follow the chat width, YoT supports `fillWidth: true` with defaultSize:'free'. Include 'free' in sizeOptions when manual resizing is allowed. Fixed presets and the dashboard grid have their own sizing rules.
 
 Use browser-side module fields and controller APIs. Server scripting helpers such as C# `IsOn` do not define JavaScript properties on a YoT module.

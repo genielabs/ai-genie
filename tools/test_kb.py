@@ -12,6 +12,18 @@ class CatalogTests(unittest.TestCase):
         self.data = kb.load()
         self.index = kb.validate(self.data)
 
+    def test_meter_history_routes(self):
+        text = (kb.ROOT / self.index["server.scripting"]["path"]).read_text("utf8")
+        target = "<domain>/<address>/<property>/"
+        interval = "<startUnixMs>/<endUnixMs>"
+        stats = "HomeAutomation.HomeGenie/Config/Modules.StatisticsGet/" + target
+        self.assertIn(stats + "TimeRange", text)
+        self.assertIn(stats + interval, text)
+        self.assertNotIn(stats + "RawData", text)
+        self.assertIn("HomeGenie.EventsLogger/" + target + "TimeRange", text)
+        self.assertIn("HomeGenie.EventsLogger/" + target + interval, text)
+        self.assertIn("DataProcessing.Filters/Series/RawData/" + target + interval, text)
+
     def test_profiles(self):
         for env in sorted(kb.ENVS):
             keys = kb.resolve(self.index, self.data["core"] + ["environment." + env], env)

@@ -8,13 +8,13 @@ When the same component should work as a card and as an entire dashboard, declar
 
 ```js
 settings = {
-  defaultSize: 'big',
-  sizeOptions: ['small', 'medium', 'big'],
+  defaultSize: 'large',
+  sizeOptions: ['small', 'medium', 'large'],
   dashboard: true
 };
 ```
 
-Keep the normal card sizes in `sizeOptions`. Reserve the empty string for free sizing. The host offers **Add to dashboard** for a card and **Create dashboard** for a dedicated page. Only the dedicated page receives `configuration.size === 'dashboard'`. Use `this.context.options().dashboardPage` to detect the live dashboard surface. A preview can have the dashboard size without being a live page.
+Keep the normal card sizes in `sizeOptions`. Use 'free' for content-driven sizing. The empty string is its legacy alias. The host offers **Add to dashboard** for a card and **Create dashboard** for a dedicated page. Only the dedicated page receives `configuration.size === 'dashboard'`. Use `this.context.options().dashboardPage` to detect the live dashboard surface. A preview can have the dashboard size without being a live page.
 
 Reuse the same view, module bindings and subscriptions. On the full page, size the root to `var(--dashboard-page-height, 100%)` and adapt the layout to the available width and height. For example, a weather station can stack readings in portrait and place them side by side in landscape. Verify both orientations and each supported card size.
 

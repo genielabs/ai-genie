@@ -1,7 +1,7 @@
 {
   "name": "ai-genie",
   "schemaVersion": 1,
-  "version": "0.2.19",
+  "version": "0.2.29",
   "core": [
     "core.identity",
     "core.behavior"
@@ -379,7 +379,7 @@
       "id": "server.scripting",
       "path": "knowledge/api/automation.md",
       "title": "HomeGenie automation programming reference",
-      "summary": "Setup, Main, Context, supported languages and scripting conventions.",
+      "summary": "Setup, Main, Context, scripting conventions, meter history and energy consumption.",
       "environments": [
         "server"
       ],
@@ -580,6 +580,39 @@
       "requires": [
         "environment.panel"
       ]
+    },
+    {
+      "id": "widgets.controls",
+      "path": "knowledge/widgets/controls.md",
+      "title": "Light and dimmer controls",
+      "summary": "Selectable lights, on/off actions and brightness sliders.",
+      "environments": [
+        "yot",
+        "panel"
+      ],
+      "requires": []
+    },
+    {
+      "id": "widgets.history",
+      "path": "knowledge/widgets/history.md",
+      "title": "Recorded power history",
+      "summary": "Statistics.Field.GetData, time ranges, chart points and live updates.",
+      "environments": [
+        "yot",
+        "panel"
+      ],
+      "requires": []
+    },
+    {
+      "id": "widgets.units",
+      "path": "knowledge/widgets/units.md",
+      "title": "Sensor units and formatting",
+      "summary": "Temperature, humidity, display preferences and missing values.",
+      "environments": [
+        "yot",
+        "panel"
+      ],
+      "requires": []
     }
   ]
 }

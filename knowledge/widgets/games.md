@@ -22,3 +22,5 @@ syncLoop() {
 }
 ```
 Call syncLoop after start, pause, visibility, refresh and disposal changes. Implement step(dt) in seconds. Capture only focused game keys. Clear input on blur, pointerup, pointercancel and lostpointercapture. Use pointerdown and touch-action:none. Provide touch fallback. Real devices optional: trigger only on requested transitions.
+
+Initialize arrays, player position, score and flags in onCreate before the first draw, resize or visibility callback. A resize may run before Start. Define step and draw on the controller. Use distinct names for fields and declared handlers. Only one overlay should be visible for the current state.
