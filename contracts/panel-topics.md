@@ -1,4 +1,2 @@
-Before creating or revising a component, consult search_knowledge for the relevant topics.
-Start with widgets.fundamentals for the controller. Use panel.bindings for live fields and controls,
-panel.runtime for sizing and lifecycle, panel.assets for local libraries and panel.history for charts.
-See widgets.games for games, widgets.dashboards and widgets.composition for dashboard children.
+Use search_knowledge for missing details. Query one exact ID at a time. Reuse earlier results on already_provided. Follow next_query only if needed.
+Choose by task: widgets.fundamentals (controller), widgets.zuix (events), panel.runtime or widgets.layout (size), panel.bindings (device roles), widgets.controls (controls), widgets.units (units), panel.history (Panel statistics), widgets.history (power chart), widgets.graphics (drawing), widgets.games (games), widgets.dashboards (dashboard), widgets.composition (children), panel.assets (libraries).

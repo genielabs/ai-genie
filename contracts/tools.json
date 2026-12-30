@@ -189,6 +189,7 @@
     "Status.ColorHsb": "In Status.ColorHsb, B (brightness) is the third comma-separated value, a decimal from 0 to 1 (0.74 = 74% brightness)."
   },
   "panel": {
+    "search_modules_by_type": "Find by type and optional room. Room lights: light + group. Single match includes available parameters.",
     "api_call": "Immediate action. Color + brightness → ColorHsb only. Programs: /Programs.Run or /Programs.Break. Persistent HG Server settings after list_module_features: <full-id>/Modules.ParameterSet/<key>/<value>. Checkbox On/Off or bounded slider (decimal point, respect step). Panel verifies. Never use raw Config URL."
   }
 }
